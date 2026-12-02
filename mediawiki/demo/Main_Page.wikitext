@@ -1,0 +1,30 @@
+欢迎来到 '''ChunkbaseNH 演示 Wiki'''。这是实际运行的 MediaWiki，使用 Vector 2022 皮肤。地图按 Wiki 草图布局，沿用 Web 的深色配色与控件尺寸。
+
+地图按文章中的模板参数初始化。修改种子后回车或点击骰子随机生成种子，只影响这张地图，不会修改词条。筛选项选择后自动更新。直接拖动地图，鼠标在地图上时用滚轮缩放，在地图外则滚动文章；右下角提供缩放与回原点按钮，底部 X/Z 可回车跳转并复制坐标。模板中已指定的参数会隐藏对应控件。
+
+== AE2 陨石 ==
+使用主世界维度，只显示 AE2 陨石候选位置。输入自己的种子可以查看对应结果。
+<pre>{{ChunkbaseNH|dim=0|layer=structure|poi=AE2_METEORITE|zoom=1}}</pre>
+{{ChunkbaseNH|dim=0|layer=structure|poi=AE2_METEORITE|zoom=1}}
+
+== 多个 POI ==
+英文 ID 优先，兼容中文名称。以下地图同时显示 AE2 陨石与村庄候选；也可写成 <code>poi=ae2陨石,村庄</code>。未指定 seed 的地图首次载入时自动生成随机种子。
+增加 <code>filter=true</code> 后，可在筛选菜单中选择全部、AE2 陨石或村庄。“全部”仅包含模板指定的两种 POI。
+<pre>{{ChunkbaseNH|dim=0|layer=structure|poi=AE2_METEORITE,VILLAGE|filter=true|zoom=1}}</pre>
+{{ChunkbaseNH|dim=0|layer=structure|poi=AE2_METEORITE,VILLAGE|filter=true|zoom=1}}
+
+== 矿脉与流体 ==
+以下地图使用同一套计算引擎。兴趣点下拉框会随维度和图层更新。
+<pre>{{ChunkbaseNH|dim=0|layer=ore|zoom=2}}</pre>
+{{ChunkbaseNH|dim=0|layer=ore|zoom=2}}
+
+<pre>{{ChunkbaseNH|dim=0|layer=fluid|zoom=2}}</pre>
+{{ChunkbaseNH|dim=0|layer=fluid|zoom=2}}
+
+== 更多演示 ==
+* [[自由探索]]：未指定参数，显示完整选择控件。
+* [[多地图演示]]：同页不同种子的独立状态。
+* [[参数错误演示]]：未知维度、POI 及无效缩放的处理。
+* [[Template:ChunkbaseNH]]：模板用法与可选参数。
+
+本地演示环境对应 GTNH 2.9.0-beta-3。当前没有部署到生产 Wiki。

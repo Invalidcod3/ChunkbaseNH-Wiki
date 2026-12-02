@@ -1,0 +1,11 @@
+两张地图使用不同种子、维度和 POI，修改其中一张不会改变另一张。
+
+== 末地 ==
+<pre>{{ChunkbaseNH|dim=1|layer=structure|poi=HEE_DUNGEON_TOWER|zoom=1|seed=9223372036854775807}}</pre>
+{{ChunkbaseNH|dim=1|layer=structure|poi=HEE_DUNGEON_TOWER|zoom=1|seed=9223372036854775807}}
+
+== 下界 ==
+<pre>{{ChunkbaseNH|dim=-1|layer=structure|poi=下界要塞|zoom=1|seed=-4172144997902289642}}</pre>
+{{ChunkbaseNH|dim=-1|layer=structure|poi=下界要塞|zoom=1|seed=-4172144997902289642}}
+
+[[Main Page|返回演示首页]]

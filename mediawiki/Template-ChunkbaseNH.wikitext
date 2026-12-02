@@ -1,0 +1,18 @@
+<includeonly>{{#chunkbasenh:dim={{{dim|}}}|layer={{{layer|}}}|poi={{{poi|}}}|zoom={{{zoom|}}}|seed={{{seed|}}}|x={{{x|}}}|z={{{z|}}}|filter={{{filter|}}}|coords={{{coords|}}}|worldgen={{{worldgen|}}}}}</includeonly><noinclude>
+在文章中插入 GTNH 地图，读者可以自行更换种子。未填写 seed 时，每张地图首次载入会随机生成一个有符号 64 位种子。
+<pre>{{ChunkbaseNH|dim=0|layer=structure|poi=AE2_METEORITE,VILLAGE|zoom=1}}</pre>
+* dim：数字维度 ID，例如 0（主世界）、-1（下界）、1（末地）、7（暮色森林）。以当前环境目录为准。
+* layer：structure（结构）、ore（矿脉）、fluid（流体）、biome（生物群系）。
+* coords：初始中心坐标，如 <code>271,-311</code>，填写时优先于 x 和 z。
+* worldgen：填写 rwg、rwg2 或 rwg2-291，分别固定为 RWG-Alpha、2.9.0 或 2.9.1+ 的主世界生成模式。
+* poi：优先使用该维度和图层的英文 ID（不区分大小写），兼容精确中文、英文名称。多个值用逗号分隔，例如 AE2_METEORITE,VILLAGE，也兼容 ae2陨石,村庄；显示这些类型的并集，重复项会合并。留空显示全部，最多 32 项。任意项无效会报错，重名时请使用 ID。
+* zoom：放大倍数，默认 1，允许 0.125–32。
+* 可选 seed、x、z：文章示例的初始种子与中心坐标。种子按字符串传递。
+
+* filter：true 时，即使指定 poi 也显示筛选控件，可选择“全部”或其中一种；“全部”仅指模板列出的 POI。省略、留空或 false 保持原有行为。未指定 poi 时照常筛选所有可用类型。
+<pre>{{ChunkbaseNH|dim=0|layer=structure|poi=AE2_METEORITE,VILLAGE|filter=true}}</pre>
+显式填写的 dim、layer、poi、seed 会隐藏对应控件；filter=true 可以显示 poi 控件。省略或留空时使用默认值并允许读者选择。放大倍数输入框始终不显示，可通过加减按钮或 滚轮缩放。x、z 只设定初始中心，不限制拖动。
+
+地图来自站点管理员配置的固定来源。无匹配位置不代表该种子在其他区域没有此资源。地图预测对应所安装的 GTNH 环境。
+桌面端地图右下角显示鼠标位置的生物群系；鼠标移出地图时显示中心位置。未指定 seed 的地图在离屏恢复或点击刷新时保留当前种子；重新打开页面或点击骰子才会重新随机。显式 seed=0 仍表示种子 0。
+</noinclude>

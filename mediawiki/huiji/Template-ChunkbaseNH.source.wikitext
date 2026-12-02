@@ -1,0 +1,2310 @@
+<includeonly>{{#invoke:ChunkbaseNH|main}}</includeonly><noinclude>
+在文章内嵌入 GTNH 种子地图。保留 Wiki 专用控件，只加载其调用的地图渲染、计算和数据文件；源码按文件保存在本 Wiki，贴图优先复用本站文件。滚动到地图附近时加载，离开可见区域后暂停计算。
+<pre>{{ChunkbaseNH|dim=0|layer=structure|poi=AE2_METEORITE,VILLAGE|filter=true}}</pre>
+* dim：维度 ID。省略为主世界，并允许切换维度。
+* layer：structure（结构）、ore（矿脉）、fluid（流体）、biome（生物群系 / 植被）。省略为结构，并允许切换图层。
+* poi：当前维度和图层的英文 ID，兼容精确中文名称；多项用逗号分隔，最多 32 项。省略显示全部。
+* worldgen：rwg2-291（GTNH 2.9.1+ 修正版）、rwg2（GTNH 2.9.0）或 rwg（RWG-Alpha）。填写后固定生成模式；留空时仅主世界显示生成模式选项。
+* layer=biome 时，poi 可填写生物群系 / 植被的稳定 ID 或目录中的完整中英文名称，多项以逗号分隔；目标区域保留原色，其他区域变暗。例如：
+ <pre>{{ChunkbaseNH|dim=0|worldgen=rwg2|layer=biome|poi=Bamboo Forest,Woodland|filter=true}}</pre>
+* seed：有符号 64 位整数。省略时随机生成；显式填写 0 表示种子 0。种子 0 不可作为开局种子，所以可以使用种子 0 来用作示例种子。
+* zoom：初始缩放倍数，0.125–32，默认 1。
+* coords：初始中心坐标，格式为 <code>x,z</code>，例如 <code>coords=271,-311</code>。两个值均为 ±29,999,000 内的整数；填写后优先于单独的 x、z，仍允许读者拖动或修改中心坐标。
+* x、z：兼容原有的独立坐标参数，未填写 coords 时生效，默认 0。
+* filter：true 时，可在 poi 列出的范围内继续筛选；默认 false。
+显式填写非空 dim、layer、poi、seed 会固定该参数并隐藏对应控件；filter=true 可重新显示 poi 筛选控件。地图预测对应所附 GTNH 环境，不能保证与其他版本或修改过的存档一致。
+
+如果此模板出现问题，欢迎联系：[[User:InvalidCode]]
+<!-- ChunkbaseNH POI reference begin -->
+
+== 兴趣点 ID 中英对照 ==
+
+主世界结构和群系按所选生成模式预测。GTNH 2.9.1+ 的 RWG2 Smooth 使用 RWG2 2.0.9；其他维度和矿脉沿用原校准数据。将 ID 填入 <code>poi</code>，并搭配对应的 <code>dim</code> 和 <code>layer</code>。多项以英文逗号分隔，单次最多 32 项；省略 <code>poi</code> 时显示所选维度、图层的全部类型。
+
+中文、英文名称可用于精确匹配；为避免同名歧义，建议复制表格中的 ID。标为“候选”的位置仍需进入游戏确认。
+
+=== 结构（layer=structure） ===
+
+<code>STRONGHOLD</code> 是要塞（末影之眼图标）；<code>VANILLA_SPAWNER_DUNGEON</code> 是原版刷怪笼地牢候选。LootGames 地牢与 Roguelike 地牢使用各自的 ID。
+
+<pre>{{ChunkbaseNH|dim=0|layer=structure|poi=STRONGHOLD,VANILLA_SPAWNER_DUNGEON|filter=true}}</pre>
+
+==== 主世界 ====
+
+仅查看未激活暮色传送池的示例。种子 <code>-47</code> 在 <code>X=-11771，Z=5377</code> 有一个候选位置：
+<pre>{{ChunkbaseNH|dim=0|worldgen=rwg2-291|layer=structure|poi=RWG2_UNLIT_TWILIGHT_PORTAL|seed=-47|coords=-11771,5377|zoom=4}}</pre>
+
+{| class="wikitable sortable" style="width:100%"
+! 兴趣点 ID !! 中文名称 !! English name !! 适用维度（dim）
+|-
+| <code>WORLD_SPAWN</code> || 世界出生点 || World spawn || 主世界（0）
+|-
+| <code>RWG2_TWILIGHT_PORTAL</code> || 天然暮色传送门（已激活，虞美人图标） || Natural Twilight portal || 主世界（0），RWG2 Smooth 2.9.0、2.9.1+
+|-
+| <code>RWG2_UNLIT_TWILIGHT_PORTAL</code> || 未激活暮色传送池（蒲公英图标） || Unlit Twilight portal pool || 主世界（0），RWG2 Smooth 2.9.1+
+|-
+| <code>STRONGHOLD</code> || 要塞 || Stronghold || 主世界（0）
+|-
+| <code>MINESHAFT</code> || 废弃矿井 || Mineshaft || 主世界（0）
+|-
+| <code>VILLAGE</code> || 村庄候选 || Village candidate || 主世界（0）
+|-
+| <code>LOOTGAMES_DUNGEON</code> || LootGames 地牢 || LootGames dungeon || 主世界（0）
+|-
+| <code>TINKERS_SLIME_ISLAND</code> || 史莱姆空岛 || Slime island || 主世界（0）
+|-
+| <code>AE2_METEORITE</code> || AE2 陨石候选 || AE2 meteorite candidate || 主世界（0）
+|-
+| <code>ROGUELIKE_DUNGEON</code> || Roguelike 地牢 || Roguelike dungeon || 主世界（0）
+|-
+| <code>THAUMCRAFT_AURA_NODE</code> || 灵气节点 || Aura node || 主世界（0）
+|-
+| <code>THAUMCRAFT_ELDRITCH_ALTAR</code> || 邪术祭坛 || Eldritch altar || 主世界（0）
+|-
+| <code>VANILLA_SPAWNER_DUNGEON</code> || 刷怪笼候选 || Spawner dungeon candidate || 主世界（0）
+|-
+| <code>ROGUELIKE_DUNGEON_DESERT</code> || Roguelike 地牢－沙漠 || Roguelike dungeon — Desert || 主世界（0）
+|-
+| <code>ROGUELIKE_DUNGEON_FOREST</code> || Roguelike 地牢－森林 || Roguelike dungeon — Forest || 主世界（0）
+|-
+| <code>ROGUELIKE_DUNGEON_ICE</code> || Roguelike 地牢－冰原 || Roguelike dungeon — Ice || 主世界（0）
+|-
+| <code>ROGUELIKE_DUNGEON_JUNGLE</code> || Roguelike 地牢－丛林 || Roguelike dungeon — Jungle || 主世界（0）
+|-
+| <code>ROGUELIKE_DUNGEON_MESA</code> || Roguelike 地牢－恶地 || Roguelike dungeon — Mesa || 主世界（0）
+|-
+| <code>ROGUELIKE_DUNGEON_MOUNTAIN</code> || Roguelike 地牢－山地 || Roguelike dungeon — Mountain || 主世界（0）
+|-
+| <code>ROGUELIKE_DUNGEON_PLAINS</code> || Roguelike 地牢－平原 || Roguelike dungeon — Plains || 主世界（0）
+|-
+| <code>ROGUELIKE_DUNGEON_SWAMP</code> || Roguelike 地牢－沼泽 || Roguelike dungeon — Swamp || 主世界（0）
+|}
+
+
+==== 下界 ====
+
+{| class="wikitable sortable" style="width:100%"
+! 兴趣点 ID !! 中文名称 !! English name !! 适用维度（dim）
+|-
+| <code>NETHER_FORTRESS</code> || 下界要塞 || Nether fortress || 下界（-1）
+|-
+| <code>TINKERS_NETHER_SLIME_ISLAND</code> || 下界史莱姆空岛 || Nether slime island || 下界（-1）
+|-
+| <code>AUTOMAGY_NETHER_SPIRE</code> || Automagy 下界尖塔 || Automagy Nether spire || 下界（-1）
+|}
+
+
+==== 末地 ====
+
+{| class="wikitable sortable" style="width:100%"
+! 兴趣点 ID !! 中文名称 !! English name !! 适用维度（dim）
+|-
+| <code>HEE_BIOME_ISLAND</code> || HEE 生物群系岛 || HEE biome island || 末地（1）
+|-
+| <code>HEE_DUNGEON_TOWER</code> || HEE 地牢塔 || HEE dungeon tower || 末地（1）
+|-
+| <code>DRACONIC_CHAOS_ISLAND</code> || 混沌岛 || Chaos island || 末地（1）
+|-
+| <code>END_NAQUADAH_ASTEROID</code> || 硅岩小行星 || Naquadah asteroid || 末地（1）
+|-
+| <code>END_SCHEELITE_ASTEROID</code> || 白钨矿小行星 || Scheelite asteroid || 末地（1）
+|-
+| <code>END_PLATINUM_ASTEROID</code> || 铂小行星 || Platinum asteroid || 末地（1）
+|}
+
+
+==== 暮色森林 ====
+
+{| class="wikitable sortable" style="width:100%"
+! 兴趣点 ID !! 中文名称 !! English name !! 适用维度（dim）
+|-
+| <code>TWILIGHT_DARK_TOWER</code> || 黑暗高塔 || Dark Tower || 暮色森林（7）
+|-
+| <code>TWILIGHT_FINAL_CASTLE</code> || 最终城堡 || Final Castle || 暮色森林（7）
+|-
+| <code>TWILIGHT_HEDGE_MAZE</code> || 树篱迷宫 || Hedge Maze || 暮色森林（7）
+|-
+| <code>TWILIGHT_HYDRA_LAIR</code> || 九头蛇巢穴 || Hydra Lair || 暮色森林（7）
+|-
+| <code>TWILIGHT_ICE_TOWER</code> || 极光宫殿 || Ice Tower || 暮色森林（7）
+|-
+| <code>TWILIGHT_KNIGHT_STRONGHOLD</code> || 骑士要塞 || Knight Stronghold || 暮色森林（7）
+|-
+| <code>TWILIGHT_LABYRINTH</code> || 地下迷宫 || Labyrinth || 暮色森林（7）
+|-
+| <code>TWILIGHT_LARGE_HOLLOW_HILL</code> || 大型矿山 || Large Hollow Hill || 暮色森林（7）
+|-
+| <code>TWILIGHT_LICH_TOWER</code> || 巫妖塔 || Lich Tower || 暮色森林（7）
+|-
+| <code>TWILIGHT_MEDIUM_HOLLOW_HILL</code> || 中型矿山 || Medium Hollow Hill || 暮色森林（7）
+|-
+| <code>TWILIGHT_MUSHROOM_TOWER</code> || 蘑菇塔 || Mushroom Tower || 暮色森林（7）
+|-
+| <code>TWILIGHT_NAGA_COURTYARD</code> || 娜迦庭院 || Naga Courtyard || 暮色森林（7）
+|-
+| <code>TWILIGHT_QUEST_GROVE</code> || 任务树丛 || Quest Grove || 暮色森林（7）
+|-
+| <code>TWILIGHT_QUEST_ISLAND</code> || 任务岛 || Quest Island || 暮色森林（7）
+|-
+| <code>TWILIGHT_SMALL_HOLLOW_HILL</code> || 小型矿山 || Small Hollow Hill || 暮色森林（7）
+|-
+| <code>TWILIGHT_TROLL_LAIR</code> || 巨魔洞窟 || Troll Lair || 暮色森林（7）
+|-
+| <code>TWILIGHT_YETI_LAIR</code> || 雪怪巢穴 || Yeti Lair || 暮色森林（7）
+|}
+
+
+==== 其他维度 ====
+
+{| class="wikitable sortable" style="width:100%"
+! 兴趣点 ID !! 中文名称 !! English name !! 适用维度（dim）
+|-
+| <code>MOON_VILLAGE</code> || 月球村庄 || Moon village || 月球（28）
+|-
+| <code>MOON_DUNGEON</code> || 月球地牢 || Moon dungeon || 月球（28）
+|-
+| <code>MARS_DUNGEON</code> || 火星地牢 || Mars dungeon || 火星（29）
+|-
+| <code>MARS_CAVERN</code> || 火星洞穴 || Mars cavern || 火星（29）
+|-
+| <code>CERES_DUNGEON</code> || 谷神星地牢 || Ceres dungeon || 谷神星（42）
+|-
+| <code>IO_DUNGEON</code> || 木卫一地牢 || Io dungeon || 木卫一（36）
+|-
+| <code>ENCELADUS_DUNGEON</code> || 土卫二地牢 || Enceladus dungeon || 土卫二（41）
+|-
+| <code>PROTEUS_DUNGEON</code> || 海卫八地牢 || Proteus dungeon || 海卫八（47）
+|-
+| <code>PLUTO_DUNGEON</code> || 冥王星地牢 || Pluto dungeon || 冥王星（49）
+|-
+| <code>ROSS_128B_RUIN</code> || Ross 128b 遗迹候选 || Ross 128b ruin candidate || 罗斯128b（64）
+|-
+| <code>ANUBIS_ROBOT_VILLAGE</code> || 机器人村庄 || Robot village || 阿努比斯（92）
+|-
+| <code>HORUS_OBSIDIAN_PYRAMID</code> || 黑曜石金字塔 || Obsidian pyramid || 荷鲁斯（93）
+|-
+| <code>HOLLOW_ASTEROID</code> || 空心小行星 || Hollow asteroid || 小行星带（30）
+|-
+| <code>ASTEROID_BASE_HUMAN</code> || 人类基地（兼容候选） || Human base (logical start) || 小行星带（30）
+|-
+| <code>ASTEROID_BASE_MECHANICAL</code> || 机械基地（兼容候选） || Mechanical base (logical start) || 小行星带（30）
+|-
+| <code>ASTEROID_BASE_BIRD</code> || 鸟类基地（兼容候选） || Bird base (logical start) || 小行星带（30）
+|-
+| <code>MEHEN_DARK_MATTER_ASTEROID</code> || 暗物质小行星 || Dark matter asteroid || 迈罕带（95）
+|-
+| <code>DEEP_DARK_DUNGEON</code> || 深暗之域地牢 || Deep Dark dungeon || 漆黑世界（100）
+|}
+
+
+选择 <code>ROGUELIKE_DUNGEON</code> 包含全部 Roguelike 地牢；选择 <code>ROGUELIKE_DUNGEON_DESERT</code> 等子类型只显示对应类型。小行星带三类“兼容候选”基地仅表示原项目兼容逻辑起点，当前整合包并不生成这些基地。
+
+=== 矿脉（layer=ore） ===
+
+此表默认折叠，点击“展开”查看。适用维度列为 <code>dim</code> 数值；同一资源仅列一次。
+
+{| class="wikitable sortable mw-collapsible mw-collapsed" style="width:100%"
+! 兴趣点 ID !! 中文名称 !! English name !! 适用维度（dim）
+|-
+| <code>ore.mix.lignite</code> || 褐煤 || Lignite Coal || 0、32
+|-
+| <code>ore.mix.coal</code> || 煤 || Coal || 0、7
+|-
+| <code>ore.mix.magnetite</code> || 磁铁矿 || Magnetite || 0、7、42、36、81、85、25、94、40
+|-
+| <code>ore.mix.gold</code> || 磁铁矿 &amp; 金 || Magnetite &amp; Gold || 0、1、7、29、49、82、84、85、94、38、45、48
+|-
+| <code>ore.mix.iron</code> || 棕褐铁矿 &amp; 铁 || Brown Limonite &amp; Iron || 0、-1、7、29、42、49、37、43、45、46
+|-
+| <code>ore.mix.cassiterite</code> || 锡 &amp; 锡石 || Tin &amp; Cassiterite || 0、1、7、28、36、85、86、94、39
+|-
+| <code>ore.mix.copper</code> || 黄铜矿 &amp; 铜 || Chalcopyrite &amp; Copper || 0、-1、1、28、42、41、47、81、82、45
+|-
+| <code>ore.mix.salts</code> || 岩盐 &amp; 盐 || Rock Salt &amp; Salt || 0、7、29、85、32
+|-
+| <code>ore.mix.redstone</code> || 红石 || Redstone || 0、-1、29、82、84、86、31、37、39、43
+|-
+| <code>ore.mix.soapstone</code> || 皂石 || Soapstone || 0、7、42、91、92
+|-
+| <code>ore.mix.manganese</code> || 钙铝榴石 &amp; 锰 || Grossular &amp; Manganese || 0、-1、42、36、81、82、31、44、46、48
+|-
+| <code>ore.mix.diamond</code> || 石墨 &amp; 钻石 || Graphite &amp; Diamond || 0、7、47、49、82、86、37、38、43、44
+|-
+| <code>ore.mix.apatite</code> || 磷灰石 || Apatite || 0、7、85
+|-
+| <code>ore.mix.lapis</code> || 蓝金石 &amp; 青金石 || Lazurite &amp; Lapis || 0、7、42、41、84、40
+|-
+| <code>ore.mix.oilsand</code> || 油砂 || Oilsands || 0、85、32
+|-
+| <code>ore.mix.coppertin</code> || 黄铜矿 &amp; 蛭石 || Chalcopyrite &amp; Vermiculite || 0
+|-
+| <code>ore.mix.mineralsand</code> || 玄武岩矿砂 || Basaltic Mineral Sand || 0、91、92、32、35
+|-
+| <code>ore.mix.garnettin</code> || 锡石矿砂 &amp; 锡 || Cassiterite Sand &amp; Tin || 0、31、35
+|-
+| <code>ore.mix.kaolinitezeolite</code> || 高岭石 || Kaolinite || 0、85、90
+|-
+| <code>ore.mix.mica</code> || 蓝晶石 &amp; 云母 || Kyanite &amp; Mica || 0、90、92、32
+|-
+| <code>ore.mix.dolomite</code> || 白云石 || Dolomite || 0、90、92
+|-
+| <code>ore.mix.tetrahedrite</code> || 黝铜矿 || Tetrahedrite || -1、1、29、84、86、31、39、40、43
+|-
+| <code>ore.mix.netherquartz</code> || 下界石英 || Nether Quartz || -1、90、31
+|-
+| <code>ore.mix.sulfur</code> || 硫 || Sulfur || -1、29、36、92、31、38、39、40
+|-
+| <code>ore.mix.molybdenum</code> || 钼铅矿 &amp; 钼 || Wulfenite &amp; Molybdenum || -1、1、7、28、42、47、49、81、37、38、44
+|-
+| <code>ore.mix.quartz</code> || 石英岩 || Quartzite || -1、90
+|-
+| <code>ore.mix.beryllium</code> || 铍 || Beryllium || -1、1、29、42、49、82、83、25、31、39、44
+|-
+| <code>ore.mix.saltpeterelectrotine</code> || 硝石 &amp; 蓝石 || Saltpeter &amp; Electrotine || -1、42、31
+|-
+| <code>ore.mix.nickel</code> || 硅镁镍矿 &amp; 镍 || Garnierite &amp; Nickel || 1、7、29、38、39、40、44、48
+|-
+| <code>asteroid.vein:ore.mix.naquadah</code> || 富集硅岩, 硅岩 || Enriched Naquadah, Naquadah || 1、30、33
+|-
+| <code>asteroid.vein:ore.mix.gold</code> || 金, 钒磁铁矿, 磁铁矿 || Gold, Vanadium Magnetite, Magnetite || 1、30
+|-
+| <code>asteroid.vein:ore.mix.cassiterite</code> || 锡, 锡石 || Tin, Cassiterite || 1、95
+|-
+| <code>asteroid.vein:ore.mix.tetrahedrite</code> || 辉锑矿, 铜, 黝铜矿 || Stibnite, Copper, Tetrahedrite || 1、30、33
+|-
+| <code>asteroid.vein:ore.mix.copper</code> || 铜, 黄铁矿, 铁, 黄铜矿 || Copper, Pyrite, Iron, Chalcopyrite || 1
+|-
+| <code>asteroid.vein:ore.mix.nickel</code> || 镍黄铁矿, 辉钴矿, 镍, 硅镁镍矿 || Pentlandite, Cobaltite, Nickel, Garnierite || 1、95、33
+|-
+| <code>asteroid.vein:ore.mix.platinum</code> || 铱, 铂, 钯, 硫铂矿 || Iridium, Platinum, Palladium, Sheldonite || 1、30、95
+|-
+| <code>asteroid.vein:ore.mix.molybdenum</code> || 钼钙矿, 钼, 辉钼矿, 钼铅矿 || Powellite, Molybdenum, Molybdenite, Wulfenite || 1
+|-
+| <code>asteroid.vein:ore.mix.tungstate</code> || 锂, 钨酸锂, 白钨矿 || Lithium, Tungstate, Scheelite || 1、30、33
+|-
+| <code>asteroid.vein:ore.mix.manganese</code> || 钽铁矿, 软锰矿, 锰铝榴石, 钙铝榴石 || Tantalite, Pyrolusite, Spessartine, Grossular || 1
+|-
+| <code>asteroid.vein:ore.mix.olivine</code> || 海绿石, 橄榄石, 菱镁矿, 膨润土 || Glauconite, Olivine, Magnesite, Bentonite || 1、95
+|-
+| <code>asteroid.vein:ore.mix.lapis</code> || 方解石, 青金石, 方钠石, 蓝金石 || Calcite, Lapis, Sodalite, Lazurite || 1、95
+|-
+| <code>asteroid.vein:ore.mix.beryllium</code> || 钍, 绿宝石, 铍 || Thorium, Emerald, Beryllium || 1
+|-
+| <code>ore.mix.sapphire</code> || 铁铝榴石 &amp; 蓝宝石 || Almandine &amp; Sapphire || 7、93
+|-
+| <code>ore.mix.olivine</code> || 膨润土 &amp; 橄榄石 || Bentonite &amp; Olivine || 7、42、81、83、25、92
+|-
+| <code>ore.mix.aquaignis</code> || 水之魔晶, 火之魔晶 &amp; 琥珀 || Aqua, Ignis &amp; Amber || 7、90
+|-
+| <code>ore.mix.terraaer</code> || 地之魔晶 &amp; 风之魔晶 || Terra &amp; Aer || 7、90
+|-
+| <code>ore.mix.perditioordo</code> || 混沌魔晶 &amp; 秩序魔晶 || Perditio &amp; Ordo || 7、90
+|-
+| <code>ore.mix.tfgalena</code> || 方铅矿 &amp; 冰晶石 || Galena &amp; Cryolite || 7、91、92
+|-
+| <code>ore.mix.bauxite</code> || 铝土矿 || Bauxite || 28、47、49、83、85、25、94、37、38、43、44
+|-
+| <code>ore.mix.monazite</code> || 氟碳镧铈矿 &amp; 独居石 || Bastnasite &amp; Monazite || 28、36、41、82、83、25、94、39、40、44、45、48
+|-
+| <code>ore.mix.galena</code> || 方铅矿 || Galena || 28、29、84、39、43、46、48
+|-
+| <code>ore.mix.titaniumchrome</code> || 钛铁矿 || Ilmenite || 28、47、49、85、86、37、43、44、45
+|-
+| <code>ore.mix.quartzspace</code> || 石英岩 &amp; 石英 || Quartzite &amp; Quartz || 28、29、36、47、85、93、31、38、39
+|-
+| <code>ore.mix.pitchblende</code> || 沥青铀矿 || Pitchblende || 29、36、82、83、84、25、31、38、39、46
+|-
+| <code>ore.mix.tungstate</code> || 白钨矿 &amp; 钨酸锂 || Scheelite &amp; Tungstate || 29、41、49、83、84、25、40、43、45、46、48
+|-
+| <code>ore.mix.desh</code> || 戴斯 || Desh || 29、86、92
+|-
+| <code>ore.mix.heavypentele</code> || 砷 || Arsenic || 29、84、90、32、37、38、44
+|-
+| <code>ore.mix.uranium</code> || 晶质铀矿 &amp; 铀-238 || Uraninite &amp; Uranium 238 || 42、41、47、81、83、25、38、40、43
+|-
+| <code>ore.mix.platinumchrome</code> || 铂 &amp; 钯 || Platinum &amp; Palladium || 42、36、49、94、37、43、45、46
+|-
+| <code>ore.mix.richnuclear</code> || 铀-238 &amp; 钚-239 || Uranium 238 &amp; Plutonium 239 || 42、36、43、45
+|-
+| <code>ore.mix.iridiummytryl</code> || 镍 &amp; 铱 || Nickel &amp; Iridium || 36、41、86、94、37、39、44、48
+|-
+| <code>ore.mix.mytryl</code> || 深空秘银 || Mytryl || 36、92、93
+|-
+| <code>ore.mix.infusedgold</code> || 金 &amp; 注魔金 || Gold &amp; Infused Gold || 36、47、81、83、84、44
+|-
+| <code>ore.mix.luvtantalite</code> || 软锰矿 || Pyrolusite || 36、86
+|-
+| <code>ore.mix.osmium</code> || 镍 &amp; 锇 || Nickel &amp; Osmium || 41、47、49、86、94、32、44、46
+|-
+| <code>ore.mix.ledox</code> || 深铅 || Ledox || 41、93、35
+|-
+| <code>ore.mix.vanadiumgold</code> || 钒 || Vanadium || 41、47、82、84、25、91
+|-
+| <code>ore.mix.neutronium</code> || 中子 || Neutronium || 47、49、81、82、83、84、25、91、48
+|-
+| <code>ore.mix.tungstenirons</code> || 钨 || Tungsten || 47、49、81、82、90、32、46、48
+|-
+| <code>ore.mix.naquadah</code> || 硅岩 || Naquadah || 49、81、82、83、84、91、37、39、44、46
+|-
+| <code>ore.mix.blackplutonium</code> || 黑钚 || Black Plutonium || 49、85、25、93、31、32
+|-
+| <code>ore.mix.uraniumgtnh</code> || 钍 || Thorium || 49、81、82、83、84、48
+|-
+| <code>ore.mix.ross128.Thorianit</code> || 方钍石 || Thorianite || 64
+|-
+| <code>ore.mix.ross128.carbon</code> || 石墨 || Graphite || 64
+|-
+| <code>ore.mix.ross128.bismuth</code> || 辉铋 || Bismuthinite || 64
+|-
+| <code>ore.mix.ross128.TurmalinAlkali</code> || 铝电气石 || Olenite || 64
+|-
+| <code>ore.mix.ross128.Roquesit</code> || 砷黄铁 || Arsenopyrite || 64
+|-
+| <code>ore.mix.ross128.Tungstate</code> || 钨铁 || Ferberite || 64
+|-
+| <code>ore.mix.ross128.CopperSulfits</code> || 久辉铜 || Djurleite || 64
+|-
+| <code>ore.mix.ross128.Forsterit</code> || 镁橄榄石 || Forsterite || 64
+|-
+| <code>ore.mix.ross128.Hedenbergit</code> || 钙铁辉石 || Hedenbergite || 64
+|-
+| <code>ore.mix.ross128.RedZircon</code> || 铁橄榄石 || Fayalite || 64
+|-
+| <code>ore.mix.netherstar</code> || 石榴石矿砂 &amp; 下界之星 || Garnet Sand &amp; Nether Star || 81、83、84、85、93
+|-
+| <code>ore.mix.rareearth</code> || 镉 &amp; 稀土 || Cadmium &amp; Rare Earth || 81、82、84、31
+|-
+| <code>ore.mix.niobium</code> || 铌 || Niobium || 82、84、25、48
+|-
+| <code>ore.mix.garnet</code> || 红石榴石 || Red Garnet || 82、84、25、93
+|-
+| <code>ore.mix.europa</code> || 菱镁矿 || Magnesite || 85、93、35
+|-
+| <code>ore.mix.europacore</code> || 铬 || Chrome || 85、91、35
+|-
+| <code>ore.mix.draconium</code> || 龙 || Draconium || 86、93、94、37、38、40
+|-
+| <code>ore.mix.certusquartz</code> || 赛特斯石英 || Certus Quartz || 90、93
+|-
+| <code>ore.mix.dilithium</code> || 双锂 || Dilithium || 90
+|-
+| <code>ore.mix.platinum</code> || 硫铂矿 &amp; 铂 || Sheldonite &amp; Platinum || 91
+|-
+| <code>ore.mix.quantium</code> || 量子 || Quantium || 91、93、39
+|-
+| <code>ore.mix.callistoice</code> || 木卫四冰 || Callisto Ice || 91、92、45
+|-
+| <code>ore.mix.naquadria</code> || 硅岩 &amp; 超能硅岩 || Naquadah &amp; Naquadria || 91
+|-
+| <code>ore.mix.rutile</code> || 金红石 || Rutile || 92、39、44
+|-
+| <code>ore.mix.infinitycatalyst</code> || 中子 &amp; 无尽催化剂 || Neutronium &amp; Infinity Catalyst || 92
+|-
+| <code>ore.mix.oriharukon</code> || 奥利哈钢 || Oriharukon || 93、38、40
+|-
+| <code>ore.mix.cosmicneutronium</code> || 中子 &amp; 宇宙中子态素 || Neutronium &amp; Cosmic Neutronium || 93
+|-
+| <code>asteroid.vein:ore.mix.bauxite</code> || 钛铁矿, 铝, 铝土矿 || Ilmenite, Aluminium, Bauxite || 30、33
+|-
+| <code>asteroid.vein:ore.mix.titaniumchrome</code> || 珍珠岩, 钙铬榴石, 铬铁矿, 钛铁矿 || Perlite, Uvarovite, Chromite, Ilmenite || 30、95
+|-
+| <code>asteroid.vein:ore.mix.platinumchrome</code> || 钯, 硫铂矿, 铬, 铂 || Palladium, Sheldonite, Chrome, Platinum || 30、95、33
+|-
+| <code>asteroid.vein:ore.mix.nitrogenice</code> || 氢, 氨, 氮 || Hydrogen, Ammonia, Nitrogen || 30、33
+|-
+| <code>asteroid.vein:ore.mix.hydrocarbonice</code> || 碳, 氢, 甲烷 || Carbon, Hydrogen, Methane || 30、33
+|-
+| <code>asteroid.vein:ore.mix.carbonice</code> || 碳, 氧, 二氧化碳 || Carbon, Oxygen, Carbon Dioxide || 30、33
+|-
+| <code>asteroid.vein:ore.mix.hhoice</code> || 氢, 氧 || Hydrogen, Oxygen || 30、33
+|-
+| <code>asteroid.vein:ore.mix.sulfurice</code> || 氧, 硫, 二氧化硫 || Oxygen, Sulfur, Sulfur Dioxide || 30、33
+|-
+| <code>ore.mix.secondlanthanid</code> || 钐 || Samarium || 94、31、32
+|-
+| <code>ore.mix.tengam</code> || 生镃 || Raw Tengam || 94
+|-
+| <code>asteroid.vein:ore.mix.uranium</code> || 铀-238, 晶质铀矿 || Uranium 238, Uraninite || 95、33
+|-
+| <code>asteroid.vein:ore.mix.neutronium</code> || 钛, 硅岩, 精金, 中子 || Titanium, Naquadah, Adamantium, Neutronium || 95、33
+|-
+| <code>asteroid.vein:ore.mix.iridiummytryl</code> || 秘银, 钯, 铱, 镍 || Mithril, Palladium, Iridium, Nickel || 95、33
+|-
+| <code>asteroid.vein:ore.mix.osmium</code> || 镍, 铱, 锇 || Nickel, Iridium, Osmium || 95、33
+|-
+| <code>asteroid.vein:ore.mix.awakeneddraconium</code> || 下界之星, 觉醒龙, 龙 || Nether Star, Awakened Draconium, Draconium || 95
+|-
+| <code>asteroid.vein:ore.mix.pitchblende</code> || 晶质铀矿, 沥青铀矿 || Uraninite, Pitchblende || 33
+|-
+| <code>asteroid.vein:ore.mix.diamond</code> || 煤, 钻石, 石墨 || Coal, Diamond, Graphite || 33
+|-
+| <code>ore.mix.gtpp0</code> || 铁 || Iron || 227
+|-
+| <code>ore.mix.gtpp1</code> || 钇砷铜矿（Cd） || 钇砷铜矿（Cd） || 227
+|-
+| <code>ore.mix.gtpp2</code> || 钇砷铜矿（Nd） || 钇砷铜矿（Nd） || 227
+|-
+| <code>ore.mix.gtpp3</code> || 铈硅石 || 铈硅石 || 227
+|-
+| <code>ore.mix.gtpp4</code> || 镁钛矿 || 镁钛矿 || 227
+|-
+| <code>ore.mix.gtpp5</code> || 黑铝钙石 || 黑铝钙石 || 227
+|-
+| <code>ore.mix.gtpp6</code> || 磷钇矿 || 磷钇矿 || 227
+|-
+| <code>ore.mix.gtpp7</code> || 碲化金铊 || 碲化金铊 || 227
+|-
+| <code>ore.mix.gtpp8</code> || 榍石 || 榍石 || 227
+|-
+| <code>ore.mix.gtpp9</code> || 镧石（Ce） || 镧石（Ce） || 227
+|-
+| <code>ore.mix.gtpp10</code> || 镁钛矿 || 镁钛矿 || 227
+|-
+| <code>ore.mix.gtpp11</code> || 氟石（F） || 氟石（F） || 227
+|-
+| <code>ore.mix.gtpp12</code> || 铈硅石 || 铈硅石 || 227
+|-
+| <code>ore.mix.gtpp13</code> || 冰晶石（F） || 冰晶石（F） || 227
+|-
+| <code>ore.mix.gtpp14</code> || 溴硫铋矿（Br） || 溴硫铋矿（Br） || 227
+|-
+| <code>ore.mix.gtpp15</code> || 氟碳铈矿 || 氟碳铈矿 || 227
+|-
+| <code>ore.mix.gtpp16</code> || 铈钇矿 || 铈钇矿 || 227
+|-
+| <code>ore.mix.gtpp17</code> || 磷铝铈矿 || 磷铝铈矿 || 227
+|-
+| <code>ore.mix.gtpp18</code> || 硅铍钇矿（Ce） || 硅铍钇矿（Ce） || 227
+|-
+| <code>ore.mix.gtpp19</code> || 虚恩 || 虚恩 || 227
+|-
+| <code>ore.mix.ross128ba.tib</code> || 泰伯利亚 || Tiberium || 63
+|-
+| <code>ore.mix.ross128ba.Tungstate</code> || 钨铁 || Ferberite || 63
+|-
+| <code>ore.mix.ross128ba.bart</code> || BArTiMaEuSNeK || BArTiMaEuSNeK || 63
+|-
+| <code>ore.mix.ross128ba.TurmalinAlkali</code> || 铝电气石 || Olenite || 63
+|-
+| <code>ore.mix.ross128ba.Amethyst</code> || 紫水晶 || Amethyst || 63
+|-
+| <code>ore.mix.ross128ba.CopperSulfits</code> || 久辉铜 || Djurleite || 63
+|-
+| <code>ore.mix.ross128ba.RedZircon</code> || 铁橄榄石 || Fayalite || 63
+|-
+| <code>ore.mix.ross128ba.Fluorspar</code> || 方铅矿 || Galena || 63
+|}
+
+
+=== 流体（layer=fluid） ===
+
+此表默认折叠，点击“展开”查看。适用维度列为 <code>dim</code> 数值；同一资源仅列一次。
+
+{| class="wikitable sortable mw-collapsible mw-collapsed" style="width:100%"
+! 兴趣点 ID !! 中文名称 !! English name !! 适用维度（dim）
+|-
+| <code>liquid_light_oil</code> || 轻油 || Light Oil || 0
+|-
+| <code>liquid_medium_oil</code> || 原油 || Raw Oil || 0
+|-
+| <code>oil</code> || 石油 || Petroleum || 0
+|-
+| <code>gas_natural_gas</code> || 天然气 || Natural Gas || 0、64
+|-
+| <code>liquid_heavy_oil</code> || 重油 || Heavy Oil || 0
+|-
+| <code>helium-3</code> || 氦-3 || Helium-3 || 28、37、63
+|-
+| <code>saltwater</code> || 盐水 || Salt Water || 28、29、35、63
+|-
+| <code>chlorobenzene</code> || 氯苯 || Chlorobenzene || 29
+|-
+| <code>molten.lead</code> || 熔融铅 || 熔融铅 || 36、39
+|-
+| <code>carbondioxide</code> || 二氧化碳 || Carbon Dioxide || 36、39
+|-
+| <code>sulfuricacid</code> || 硫酸 || Sulfuric Acid || 36、39
+|-
+| <code>deuterium</code> || 氘 || Deuterium || 47
+|-
+| <code>liquidair</code> || 液态空气 || Liquid Air || 49、81、45
+|-
+| <code>fluorine</code> || 氟 || Fluorine || 49
+|-
+| <code>oxygen</code> || 氧 || Oxygen || 49、45
+|-
+| <code>nitrogen</code> || 氮 || Nitrogen || 49、48
+|-
+| <code>liquid_extra_heavy_oil</code> || 极重油 || Very Heavy Oil || 64、85、32、35
+|-
+| <code>lava</code> || 岩浆 || Lava || 64
+|-
+| <code>ic2distilledwater</code> || 蒸馏水 || 蒸馏水 || 64、85、35
+|-
+| <code>molten.tin</code> || 熔融锡 || 熔融锡 || 82
+|-
+| <code>hydrogen</code> || 氢 || Hydrogen || 85
+|-
+| <code>liquid_hydricsulfur</code> || 硫化氢 || Hydrogen Sulfide || 86
+|-
+| <code>hydrofluoricacid_gt5u</code> || 氢氟酸 || Hydrofluoric Acid || 25
+|-
+| <code>molten.copper</code> || 熔融铜 || 熔融铜 || 31
+|-
+| <code>unknowwater</code> || 不明液体 || 不明液体 || 32
+|-
+| <code>molten.iron</code> || 熔融铁 || 熔融铁 || 37
+|-
+| <code>ethane</code> || 乙烷 || Ethane || 44
+|-
+| <code>methane</code> || 甲烷 || Methane || 44
+|-
+| <code>carbonmonoxide</code> || 一氧化碳 || Carbon Monoxide || 46
+|-
+| <code>ethylene</code> || 乙烯 || Ethylene || 48
+|}
+
+
+<!-- ChunkbaseNH biome reference begin -->
+
+=== 生物群系（layer=biome）ID 速查表 ===
+
+以下列出当前部署目录中全部 627 个可查询的生物群系 ID。各表沿用矿脉、流体速查表的排序与默认折叠形式，点击“展开”查看。名称沿用地图目录，未有中文译名的条目保留英文。
+
+* 将完整 ID 填入 <code>poi</code>，并设置 <code>layer=biome</code>；这里的 ID 是地图筛选标识，不是游戏中的数字群系 ID。
+* 主世界的 RWG2 与 RWG 使用不同的群系 ID，请搭配表中对应的 <code>worldgen</code>。其他维度无需填写此参数。
+* “可查询维度”表示当前筛选目录接受该 ID 的维度。部分维度共用群系目录；可输入某个 ID 不代表该维度一定生成该群系，实际高亮结果仍取决于维度与种子。
+
+<pre>{{ChunkbaseNH|dim=0|worldgen=rwg2|layer=biome|poi=rwg2:bamboo_forest_43,rwg2:woodland_121|filter=true}}</pre>
+
+==== 主世界：RWG2 Smooth（worldgen=rwg2） ====
+
+2.9.0（<code>worldgen=rwg2</code>）和 2.9.1+（<code>worldgen=rwg2-291</code>）共用下列群系 ID，群系所在坐标由所选版本决定。
+
+共 83 项。
+
+{| id="chunkbasenh-biome-rwg2" class="wikitable sortable mw-collapsible mw-collapsed" style="width:100%"
+! POI ID !! 地图名称 !! 可查询维度（dim） !! 主世界生成模式（worldgen）
+|-
+| <code>rwg2:bamboo_forest_43</code> || Bamboo Forest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:bayou_44</code> || Bayou || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:bog_45</code> || Bog || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:boreal_forest_47</code> || Boreal Forest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:brushland_48</code> || Brushland || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:canyon_49</code> || Canyon || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:chaparral_51</code> || Chaparral || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:cherry_blossom_grove_52</code> || Cherry Blossom Grove || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:cold_forest_315</code> || Cold Forest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:cold_ocean_307</code> || Cold Ocean || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:cold_plains_314</code> || Cold Plains || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:cold_river_301</code> || Cold River || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:coniferous_forest_53</code> || Coniferous Forest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:coral_reef_54</code> || Coral Reef || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:dead_forest_57</code> || Dead Forest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:dead_swamp_58</code> || Dead Swamp || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:deciduous_forest_59</code> || Deciduous Forest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:deep_ocean_24</code> || Deep Ocean || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:eucalyptus_forest_61</code> || Eucalyptus Forest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:fen_62</code> || Fen || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:flower_field_63</code> || Flower Field || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:frost_forest_64</code> || Frost Forest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:fungi_forest_65</code> || Fungi Forest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:garden_66</code> || Garden || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:grove_69</code> || Grove || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:heathland_70</code> || Heathland || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:high_rainforest_326</code> || High Rainforest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:highland_71</code> || Highland || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:hot_desert_318</code> || Hot Desert || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:hot_forest_317</code> || Hot Forest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:hot_ocean_309</code> || Hot Ocean || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:hot_plains_316</code> || Hot Plains || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:hot_river_303</code> || Hot River || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:ice_plains_spikes_140</code> || Ice Plains Spikes || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:ice_river_300</code> || Ice River || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:jade_cliffs_72</code> || Jade Cliffs || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:jungle_canyon_328</code> || Jungle Canyon || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:jungle_hills_327</code> || Jungle Hills || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:jungle_mesa_325</code> || Jungle Mesa || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:kelp_forest_73</code> || Kelp Forest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:land_of_lakes_marsh_75</code> || Land of Lakes Marsh || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:lavender_fields_76</code> || Lavender Fields || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:lush_desert_77</code> || Lush Desert || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:lush_swamp_79</code> || Lush Swamp || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:magical_forest_192</code> || Magical Forest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:mangrove_80</code> || Mangrove || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:maple_woods_81</code> || Maple Woods || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:meadow_84</code> || Meadow || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:mountain_86</code> || Mountain || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:mushroomisland_14</code> || MushroomIsland || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:oasis_323</code> || Oasis || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:ocean_oasis_311</code> || Ocean Oasis || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:ominous_woods_89</code> || Ominous Woods || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:outback_92</code> || Outback || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:phantasmagoric_inferno_137</code> || Phantasmagoric Inferno || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:prairie_95</code> || Prairie || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:quagmire_96</code> || Quagmire || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:rainforest_97</code> || Rainforest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:redwood_forest_98</code> || Redwood Forest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:redwood_jungle_329</code> || Redwood Jungle || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:river_oasis_305</code> || River Oasis || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:sacred_springs_99</code> || Sacred Springs || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:seasonal_forest_102</code> || Seasonal Forest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:shield_103</code> || Shield || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:shrubland_104</code> || Shrubland || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:sludgepit_106</code> || Sludgepit || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:snow_desert_312</code> || Snow Desert || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:snow_forest_313</code> || Snow Forest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:snowy_coniferous_forest_107</code> || Snowy Coniferous Forest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:sunflower_plains_129</code> || Sunflower Plains || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:tainted_land_193</code> || Tainted Land || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:temperate_forest_324</code> || Temperate Forest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:temperate_ocean_308</code> || Temperate Ocean || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:temperate_rainforest_111</code> || Temperate Rainforest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:temperate_river_302</code> || Temperate River || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:tropical_rainforest_113</code> || Tropical Rainforest || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:tropics_114</code> || Tropics || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:tundra_115</code> || Tundra || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:volcano_118</code> || Volcano || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:wet_ocean_310</code> || Wet Ocean || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:wet_river_304</code> || Wet River || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:wetland_120</code> || Wetland || 0 || <code>rwg2</code>
+|-
+| <code>rwg2:woodland_121</code> || Woodland || 0 || <code>rwg2</code>
+|}
+
+==== 主世界：RWG-Alpha（worldgen=rwg） ====
+
+共 59 项。
+
+{| id="chunkbasenh-biome-rwg" class="wikitable sortable mw-collapsible mw-collapsed" style="width:100%"
+! POI ID !! 地图名称 !! 可查询维度（dim） !! 主世界生成模式（worldgen）
+|-
+| <code>biomesoplenty:bamboo_forest</code> || Bamboo Forest || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:bayou</code> || Bayou || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:bog</code> || Bog || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:boreal_forest</code> || Boreal Forest || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:brushland</code> || Brushland || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:canyon</code> || Canyon || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:chaparral</code> || Chaparral || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:cherry_blossom_grove</code> || Cherry Blossom Grove || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:coniferous_forest</code> || Coniferous Forest || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:coniferous_forest_snow</code> || Snowy Coniferous Forest || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:dead_forest</code> || Dead Forest || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:dead_swamp</code> || Dead Swamp || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:deciduous_forest</code> || Deciduous Forest || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:fen</code> || Fen || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:frost_forest</code> || Frost Forest || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:fungi_forest</code> || Fungi Forest || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:garden</code> || Garden || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:grove</code> || Grove || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:heathland</code> || Heathland || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:highland</code> || Highland || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:jade_cliffs</code> || Jade Cliffs || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:lavender_fields</code> || Lavender Fields || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:lush_desert</code> || Lush Desert || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:lush_swamp</code> || Lush Swamp || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:maple_woods</code> || Maple Woods || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:meadow</code> || Meadow || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:mountain</code> || Mountain || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:mystic_grove</code> || Mystic Grove || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:outback</code> || Outback || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:prairie</code> || Prairie || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:rainforest</code> || Rainforest || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:redwood_forest</code> || Redwood Forest || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:sacred_springs</code> || Sacred Springs || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:seasonal_forest</code> || Seasonal Forest || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:shield</code> || Shield || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:shrubland</code> || Shrubland || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:sludgepit</code> || Sludgepit || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:temperate_rainforest</code> || Temperate Rainforest || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:tropical_rainforest</code> || Tropical Rainforest || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:tundra</code> || Tundra || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:wetland</code> || Wetland || 0 || <code>rwg</code>
+|-
+| <code>biomesoplenty:woodland</code> || Woodland || 0 || <code>rwg</code>
+|-
+| <code>rwg:cold_forest</code> || Cold Forest || 0 || <code>rwg</code>
+|-
+| <code>rwg:cold_plains</code> || Cold Plains || 0 || <code>rwg</code>
+|-
+| <code>rwg:cold_river</code> || Cold River || 0 || <code>rwg</code>
+|-
+| <code>rwg:hot_desert</code> || Hot Desert || 0 || <code>rwg</code>
+|-
+| <code>rwg:hot_forest</code> || Hot Forest || 0 || <code>rwg</code>
+|-
+| <code>rwg:hot_plains</code> || Hot Plains || 0 || <code>rwg</code>
+|-
+| <code>rwg:hot_river</code> || Hot River || 0 || <code>rwg</code>
+|-
+| <code>rwg:ice_river</code> || Ice River || 0 || <code>rwg</code>
+|-
+| <code>rwg:oasis</code> || Oasis || 0 || <code>rwg</code>
+|-
+| <code>rwg:river_oasis</code> || River Oasis || 0 || <code>rwg</code>
+|-
+| <code>rwg:snow_desert</code> || Snow Desert || 0 || <code>rwg</code>
+|-
+| <code>rwg:snow_forest</code> || Snow Forest || 0 || <code>rwg</code>
+|-
+| <code>rwg:temperate_forest</code> || Temperate Forest || 0 || <code>rwg</code>
+|-
+| <code>rwg:temperate_river</code> || Temperate River || 0 || <code>rwg</code>
+|-
+| <code>rwg:wet_river</code> || Wet River || 0 || <code>rwg</code>
+|-
+| <code>thaumcraft:magical_forest</code> || Magical Forest || 0 || <code>rwg</code>
+|-
+| <code>thaumcraft:taint</code> || Tainted Land || 0 || <code>rwg</code>
+|}
+
+==== 其他维度 ====
+
+共 485 项。
+
+{| id="chunkbasenh-biome-dimensions" class="wikitable sortable mw-collapsible mw-collapsed" style="width:100%"
+! POI ID !! 地图名称 !! 可查询维度（dim） !! 主世界生成模式（worldgen）
+|-
+| <code>amidst:central_end</code> || 中央末地 / Central End || 1 || 不适用
+|-
+| <code>amidst:ceres_preview</code> || 谷神星 / Ceres || 42 || 不适用
+|-
+| <code>amidst:enceladus_preview</code> || 土卫二 / Enceladus || 41 || 不适用
+|-
+| <code>amidst:end_void</code> || 末地虚空 / End void || 1 || 不适用
+|-
+| <code>amidst:extra_biome_0</code> || Ocean || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_1</code> || Plains || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_10</code> || FrozenOcean || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_100</code> || Scrubland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_101</code> || Seasonal Forest Clearing || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_102</code> || Seasonal Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_103</code> || Shield || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_104</code> || Shrubland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_105</code> || Silkglades || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_106</code> || Sludgepit || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_107</code> || Snowy Coniferous Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_108</code> || Spectral Garden || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_109</code> || Spruce Woods || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_11</code> || FrozenRiver || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_110</code> || Steppe || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_111</code> || Temperate Rainforest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_112</code> || Thicket || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_113</code> || Tropical Rainforest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_114</code> || Tropics || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_115</code> || Tundra || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_117</code> || Visceral Heap || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_118</code> || Volcano || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_119</code> || Wasteland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_12</code> || Ice Plains || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_120</code> || Wetland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_121</code> || Woodland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_122</code> || Xeric Shrubland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_123</code> || Dense Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_126</code> || Ocean Oil Field || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_127</code> || Desert Oil Field || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_128</code> || Boneyard || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_129</code> || Sunflower Plains || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_13</code> || Ice Mountains || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_130</code> || Desert M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_131</code> || Extreme Hills M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_132</code> || Flower Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_133</code> || Taiga M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_134</code> || Swampland M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_135</code> || Storage Cell || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_136</code> || Corrupted Sands || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_137</code> || Phantasmagoric Inferno || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_138</code> || Undergarden || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_14</code> || MushroomIsland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_140</code> || Ice Plains Spikes || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_141</code> || Moon || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_142</code> || marsFlat || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_143</code> || asteroids || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_144</code> || space || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_149</code> || Jungle M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_15</code> || MushroomIslandShore || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_151</code> || JungleEdge M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_155</code> || Birch Forest M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_156</code> || Birch Forest Hills M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_157</code> || Roofed Forest M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_158</code> || Cold Taiga M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_16</code> || Beach || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_160</code> || Mega Spruce Taiga || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_162</code> || Extreme Hills+ M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_163</code> || Savanna M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_164</code> || Savanna Plateau M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_165</code> || Mesa (Bryce) || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_166</code> || Mesa Plateau F M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_167</code> || Mesa Plateau M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_17</code> || DesertHills || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_170</code> || Twilight Clearing || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_171</code> || Dark Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_172</code> || Dark Forest Center || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_173</code> || Deep Mushroom Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_175</code> || Fire Swamp || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_176</code> || Twilight Glacier || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_177</code> || Twilight Highlands || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_178</code> || Highlands Center || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_179</code> || Twilight Lake || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_18</code> || ForestHills || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_180</code> || Firefly Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_181</code> || Mushroom Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_182</code> || Oak Savanna || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_184</code> || Twilight Stream || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_185</code> || Twilight Swamp || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_186</code> || Thornlands || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_187</code> || Twilight Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_188</code> || Dense Twilight Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_189</code> || Enchanted Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_19</code> || TaigaHills || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_190</code> || Eerie || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_191</code> || Eldritch || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_192</code> || Magical Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_193</code> || Tainted Land || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_196</code> || Snowy Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_199</code> || Toxic Everglades || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_2</code> || Desert || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_20</code> || Extreme Hills Edge || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_200</code> || Ice River || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_201</code> || Space || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_202</code> || Cold River || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_204</code> || Pluto || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_205</code> || Temperate River || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_206</code> || Pluto2 || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_207</code> || Hot River || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_208</code> || Pluto3 || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_209</code> || Wet River || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_21</code> || Jungle || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_210</code> || Pluto4 || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_211</code> || River Oasis || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_213</code> || Ice Ocean || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_214</code> || Cold Ocean || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_215</code> || Io || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_216</code> || Temperate Ocean || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_217</code> || IoAsh || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_218</code> || Hot Ocean || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_22</code> || JungleHills || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_220</code> || BarnardaCShores || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_221</code> || BarnardaCHills || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_222</code> || BarnardaCLowPlains || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_223</code> || Ocean Oasis || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_224</code> || Snow Desert || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_225</code> || Snow Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_226</code> || Cold Plains || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_227</code> || Cold Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_228</code> || Hot Plains || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_229</code> || Hot Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_23</code> || JungleEdge || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_230</code> || Hot Desert || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_231</code> || Plains (RWG) || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_232</code> || Tropical Island || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_233</code> || Redwood || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_234</code> || Jungle (RWG) || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_235</code> || Oasis || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_236</code> || Temperate Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_237</code> || Wet Ocean || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_238</code> || BarnardaCFlowers || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_239</code> || BarnardaCOceans || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_24</code> || Deep Ocean || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_25</code> || Stone Beach || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_26</code> || Cold Beach || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_27</code> || Birch Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_28</code> || Birch Forest Hills || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_29</code> || Roofed Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_3</code> || Extreme Hills || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_30</code> || Cold Taiga || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_3000</code> || GTNH End Void || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_3001</code> || GTNH Central End || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_3002</code> || HEE Infested Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_3003</code> || HEE Burning Mountains || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_3004</code> || HEE Enchanted Island || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_31</code> || Cold Taiga Hills || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_3100</code> || Ceres || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_3101</code> || Enceladus || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_3102</code> || Proteus || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_32</code> || Mega Taiga || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_33</code> || Mega Taiga Hills || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_34</code> || Extreme Hills+ || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_35</code> || Savanna || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_36</code> || Savanna Plateau || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_37</code> || Mesa || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_38</code> || Mesa Plateau F || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_39</code> || Mesa Plateau || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_4</code> || Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_40</code> || Alps Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_41</code> || Alps || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_42</code> || Arctic || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_4237</code> || Moon || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_43</code> || Bamboo Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_44</code> || Bayou || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_4494</code> || marsFlat || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_45</code> || Bog || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_47</code> || Boreal Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_4751</code> || asteroids || -1、36、49、64、30、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_48</code> || Brushland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_49</code> || Canyon || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_5</code> || Taiga || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_50</code> || Canyon Ravine || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_5079</code> || Io || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_5081</code> || IoAsh || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_51</code> || Chaparral || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_52</code> || Cherry Blossom Grove || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_53</code> || Coniferous Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_5324</code> || Pluto || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_5326</code> || Pluto2 || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_5328</code> || Pluto3 || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_5330</code> || Pluto4 || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_54</code> || Coral Reef || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_5519</code> || asteroids || -1、36、49、64、95、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_56</code> || Crag || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_57</code> || Dead Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_58</code> || Dead Swamp || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_5852</code> || BarnardaCShores || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_5853</code> || BarnardaCHills || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_5854</code> || BarnardaCLowPlains || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_5870</code> || BarnardaCFlowers || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_5871</code> || BarnardaCOceans || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_59</code> || Deciduous Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6</code> || Swampland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_60</code> || Dry River || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6089</code> || Space || -1、36、49、64、92、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_61</code> || Eucalyptus Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_62</code> || Fen || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_63</code> || Flower Field || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6345</code> || Space || -1、36、49、64、93、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_64</code> || Frost Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6400</code> || Ocean || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6401</code> || Plains || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6402</code> || Desert || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6403</code> || Extreme Hills || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6404</code> || Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6405</code> || Taiga || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6406</code> || Swampland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6407</code> || River || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6408</code> || Hell || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6409</code> || Sky || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6410</code> || FrozenOcean || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6411</code> || FrozenRiver || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6412</code> || Ice Plains || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6413</code> || Ice Mountains || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6414</code> || MushroomIsland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6415</code> || MushroomIslandShore || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6416</code> || Beach || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6417</code> || DesertHills || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6418</code> || ForestHills || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6419</code> || TaigaHills || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6420</code> || Extreme Hills Edge || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6421</code> || Jungle || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6422</code> || JungleHills || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6423</code> || JungleEdge || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6424</code> || Deep Ocean || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6425</code> || Stone Beach || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6426</code> || Cold Beach || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6427</code> || Birch Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6428</code> || Birch Forest Hills || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6429</code> || Roofed Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6430</code> || Cold Taiga || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6431</code> || Cold Taiga Hills || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6432</code> || Mega Taiga || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6433</code> || Mega Taiga Hills || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6434</code> || Extreme Hills+ || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6435</code> || Savanna || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6436</code> || Savanna Plateau || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6437</code> || Mesa || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6438</code> || Mesa Plateau F || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6439</code> || Mesa Plateau || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6440</code> || Alps Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6441</code> || Alps || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6442</code> || Arctic || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6443</code> || Bamboo Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6444</code> || Bayou || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6445</code> || Bog || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6447</code> || Boreal Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6448</code> || Brushland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6449</code> || Canyon || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6450</code> || Canyon Ravine || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6451</code> || Chaparral || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6452</code> || Cherry Blossom Grove || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6453</code> || Coniferous Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6454</code> || Coral Reef || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6456</code> || Crag || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6457</code> || Dead Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6458</code> || Dead Swamp || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6459</code> || Deciduous Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6460</code> || Dry River || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6461</code> || Eucalyptus Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6462</code> || Fen || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6463</code> || Flower Field || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6464</code> || Frost Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6465</code> || Fungi Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6466</code> || Garden || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6467</code> || Glacier || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6468</code> || Grassland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6469</code> || Grove || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6470</code> || Heathland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6471</code> || Highland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6472</code> || Jade Cliffs || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6473</code> || Kelp Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6474</code> || Land of Lakes || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6475</code> || Land of Lakes Marsh || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6476</code> || Lavender Fields || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6477</code> || Lush Desert || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6478</code> || Lush River || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6479</code> || Lush Swamp || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6480</code> || Mangrove || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6481</code> || Maple Woods || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6482</code> || Marsh || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6483</code> || Meadow Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6484</code> || Meadow || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6485</code> || Moor || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6486</code> || Mountain || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6487</code> || Mystic Grove || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6488</code> || Oasis || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6489</code> || Ominous Woods || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6490</code> || Orchard || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6491</code> || Origin Valley || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6492</code> || Outback || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6494</code> || Polar Chasm || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6495</code> || Prairie || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6496</code> || Quagmire || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6497</code> || Rainforest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6498</code> || Redwood Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6499</code> || Sacred Springs || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_65</code> || Fungi Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6500</code> || Scrubland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6501</code> || Seasonal Forest Clearing || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6502</code> || Seasonal Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6503</code> || Shield || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6504</code> || Shrubland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6505</code> || Silkglades || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6506</code> || Sludgepit || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6507</code> || Snowy Coniferous Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6508</code> || Spectral Garden || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6509</code> || Spruce Woods || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6510</code> || Steppe || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6511</code> || Temperate Rainforest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6512</code> || Thicket || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6513</code> || Tropical Rainforest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6514</code> || Tropics || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6515</code> || Tundra || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6517</code> || Visceral Heap || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6518</code> || Volcano || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6519</code> || Wasteland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6520</code> || Wetland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6521</code> || Woodland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6522</code> || Xeric Shrubland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6523</code> || Dense Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6526</code> || Ocean Oil Field || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6527</code> || Desert Oil Field || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6528</code> || Boneyard || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6529</code> || Sunflower Plains || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6530</code> || Desert M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6531</code> || Extreme Hills M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6532</code> || Flower Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6533</code> || Taiga M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6534</code> || Swampland M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6535</code> || Storage Cell || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6536</code> || Corrupted Sands || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6537</code> || Phantasmagoric Inferno || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6538</code> || Undergarden || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6540</code> || Ice Plains Spikes || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6541</code> || Moon || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6542</code> || marsFlat || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6543</code> || asteroids || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6544</code> || space || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6549</code> || Jungle M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6551</code> || JungleEdge M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6555</code> || Birch Forest M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6556</code> || Birch Forest Hills M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6557</code> || Roofed Forest M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6558</code> || Cold Taiga M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6560</code> || Mega Spruce Taiga || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6562</code> || Extreme Hills+ M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6563</code> || Savanna M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6564</code> || Savanna Plateau M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6565</code> || Mesa (Bryce) || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6566</code> || Mesa Plateau F M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6567</code> || Mesa Plateau M || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6570</code> || Twilight Clearing || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6571</code> || Dark Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6572</code> || Dark Forest Center || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6573</code> || Deep Mushroom Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6575</code> || Fire Swamp || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6576</code> || Twilight Glacier || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6577</code> || Twilight Highlands || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6578</code> || Highlands Center || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6579</code> || Twilight Lake || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6580</code> || Firefly Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6581</code> || Mushroom Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6582</code> || Oak Savanna || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6584</code> || Twilight Stream || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6585</code> || Twilight Swamp || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6586</code> || Thornlands || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6587</code> || Twilight Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6588</code> || Dense Twilight Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6589</code> || Enchanted Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6590</code> || Eerie || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6591</code> || Eldritch || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6592</code> || Magical Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6593</code> || Tainted Land || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6596</code> || Snowy Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6599</code> || Toxic Everglades || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_66</code> || Garden || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6600</code> || Ice River || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6601</code> || Space || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6602</code> || Cold River || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6604</code> || Pluto || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6605</code> || Temperate River || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6606</code> || Pluto2 || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6607</code> || Hot River || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6608</code> || Pluto3 || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6609</code> || Wet River || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6610</code> || Pluto4 || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6611</code> || River Oasis || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6613</code> || Ice Ocean || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6614</code> || Cold Ocean || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6615</code> || Io || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6616</code> || Temperate Ocean || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6617</code> || IoAsh || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6618</code> || Hot Ocean || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6620</code> || BarnardaCShores || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6621</code> || BarnardaCHills || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6622</code> || BarnardaCLowPlains || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6623</code> || Ocean Oasis || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6624</code> || Snow Desert || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6625</code> || Snow Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6626</code> || Cold Plains || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6627</code> || Cold Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6628</code> || Hot Plains || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6629</code> || Hot Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6630</code> || Hot Desert || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6631</code> || Plains (RWG) || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6632</code> || Tropical Island || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6633</code> || Redwood || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6634</code> || Jungle (RWG) || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6635</code> || Oasis || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6636</code> || Temperate Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6637</code> || Wet Ocean || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6638</code> || BarnardaCFlowers || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_6639</code> || BarnardaCOceans || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_67</code> || Glacier || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_68</code> || Grassland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_69</code> || Grove || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_7</code> || River || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_70</code> || Heathland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_71</code> || Highland || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_72</code> || Jade Cliffs || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_73</code> || Kelp Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_74</code> || Land of Lakes || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_75</code> || Land of Lakes Marsh || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_76</code> || Lavender Fields || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_77</code> || Lush Desert || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_78</code> || Lush River || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_79</code> || Lush Swamp || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_8</code> || Hell || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_80</code> || Mangrove || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_81</code> || Maple Woods || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_82</code> || Marsh || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_83</code> || Meadow Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_84</code> || Meadow || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_85</code> || Moor || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_86</code> || Mountain || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_87</code> || Mystic Grove || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_88</code> || Oasis || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_89</code> || Ominous Woods || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_9</code> || Sky || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_90</code> || Orchard || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_91</code> || Origin Valley || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_92</code> || Outback || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_94</code> || Polar Chasm || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_95</code> || Prairie || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_96</code> || Quagmire || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_97</code> || Rainforest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_98</code> || Redwood Forest || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:extra_biome_99</code> || Sacred Springs || -1、36、49、64、32、100 || 不适用
+|-
+| <code>amidst:hee_burning_mountains</code> || 燃烧山脉 / Burning Mountains || 1 || 不适用
+|-
+| <code>amidst:hee_enchanted_island</code> || 魔法岛屿 / Enchanted Island || 1 || 不适用
+|-
+| <code>amidst:hee_infested_forest</code> || 感染森林 / Infested Forest || 1 || 不适用
+|-
+| <code>amidst:proteus_preview</code> || 海卫八 / Proteus || 47 || 不适用
+|-
+| <code>amidst:uniform_galacticraft_orbit</code> || space || 90、91、94 || 不适用
+|-
+| <code>amidst:uniform_galaxyspace_space</code> || Space || 81、82、83、84、85、86、25、31、35、37、38、40、43、45、46、48 || 不适用
+|-
+| <code>amidst:uniform_kuiper_belt</code> || Kuiper Belt || 33 || 不适用
+|-
+| <code>amidst:uniform_moon</code> || moon || 63 || 不适用
+|-
+| <code>amidst:uniform_titan</code> || Titan || 44 || 不适用
+|-
+| <code>amidst:uniform_toxic_everglades</code> || Toxic Everglades || 227 || 不适用
+|-
+| <code>amidst:uniform_venus</code> || Venus || 39 || 不适用
+|-
+| <code>galacticraftcore:moon</code> || 月球 / Moon || 28 || 不适用
+|-
+| <code>galacticraftmars:mars</code> || 火星 / Mars || 29 || 不适用
+|-
+| <code>twilightforest:clearing</code> || 暮色空地 / Twilight Clearing || 7 || 不适用
+|-
+| <code>twilightforest:dark_forest</code> || 黑暗森林 / Dark Forest || 7 || 不适用
+|-
+| <code>twilightforest:dark_forest_center</code> || 黑暗森林中心 / Dark Forest Center || 7 || 不适用
+|-
+| <code>twilightforest:deep_mushrooms</code> || 深层蘑菇森林 / Deep Mushroom Forest || 7 || 不适用
+|-
+| <code>twilightforest:dense_forest</code> || 茂密暮色森林 / Dense Twilight Forest || 7 || 不适用
+|-
+| <code>twilightforest:enchanted_forest</code> || 魔法森林 / Enchanted Forest || 7 || 不适用
+|-
+| <code>twilightforest:fire_swamp</code> || 烈焰沼泽 / Fire Swamp || 7 || 不适用
+|-
+| <code>twilightforest:firefly_forest</code> || 萤火虫森林 / Firefly Forest || 7 || 不适用
+|-
+| <code>twilightforest:glacier</code> || 暮色冰川 / Twilight Glacier || 7 || 不适用
+|-
+| <code>twilightforest:highlands</code> || 暮色高地 / Twilight Highlands || 7 || 不适用
+|-
+| <code>twilightforest:highlands_center</code> || 高地中心 / Highlands Center || 7 || 不适用
+|-
+| <code>twilightforest:lake</code> || 暮色湖泊 / Twilight Lake || 7 || 不适用
+|-
+| <code>twilightforest:mushrooms</code> || 蘑菇森林 / Mushroom Forest || 7 || 不适用
+|-
+| <code>twilightforest:oak_savanna</code> || 橡树草原 / Oak Savanna || 7 || 不适用
+|-
+| <code>twilightforest:snowy_forest</code> || 积雪森林 / Snowy Forest || 7 || 不适用
+|-
+| <code>twilightforest:stream</code> || 暮色溪流 / Twilight Stream || 7 || 不适用
+|-
+| <code>twilightforest:swamp</code> || 暮色沼泽 / Twilight Swamp || 7 || 不适用
+|-
+| <code>twilightforest:thornlands</code> || 荆棘之地 / Thornlands || 7 || 不适用
+|-
+| <code>twilightforest:twilight_forest</code> || 暮色森林 / Twilight Forest || 7 || 不适用
+|}
+
+=== 植被（layer=biome）ID 速查表 ===
+
+以下列出当前可查询的全部 135 种植被，分为花卉、树木、菜园和果树。输入 ID 后高亮符合生成条件的生物群系，不定位单株植物，也不保证每处群系都有该植物。
+
+植被 ID 是筛选目录中的完整标识，部分含末尾的数据值（例如 <code>minecraft:flower:0</code>），请完整复制。多项以英文逗号分隔；可与生物群系 ID、下方的作物 ID 混用，最多 32 项。
+
+<pre>{{ChunkbaseNH|dim=0|worldgen=rwg2|layer=biome|poi=ic2:rubber,harvestcraft:watergarden|filter=true}}</pre>
+
+==== 花卉 ====
+
+共 41 项。
+
+{| id="chunkbasenh-vegetation-flowers" class="wikitable sortable mw-collapsible mw-collapsed" style="width:100%"
+! 植被 ID !! 中文名称 !! English name !! 模组 !! 可查询维度 / 主世界生成模式
+|-
+| <code>bop:flowers:0</code> || 苜蓿 || Clover || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:flowers:1</code> || 沼泽花 || Swampflower || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:flowers:12</code> || 凤梨 || Bromeliad || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:flowers:13</code> || 眼球花 || Eyebulb || Biomes O' Plenty || 下界（-1）
+|-
+| <code>bop:flowers:2</code> || 死亡之花 || Deathbloom || Biomes O' Plenty || 主世界（0）：<code>rwg2</code>
+|-
+| <code>bop:flowers:3</code> || 荧光花 || Glowflower || Biomes O' Plenty || 主世界（0）：<code>rwg</code>
+|-
+| <code>bop:flowers:4</code> || 蓝绣球 || Blue Hydrangea || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:flowers:5</code> || 橙色波斯菊 || Orange Cosmos || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:flowers:6</code> || 粉色水仙 || Pink Daffodil || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:flowers:7</code> || 野花 || Wildflower || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:flowers:8</code> || 紫罗兰 || Violet || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:flowers:9</code> || 白银莲 || White Anemone || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:flowers2:0</code> || 粉色木槿 || Pink Hibiscus || Biomes O' Plenty || 主世界（0）：<code>rwg2</code>
+|-
+| <code>bop:flowers2:2</code> || 燃烧之花 || Burning Blossom || Biomes O' Plenty || 下界（-1）
+|-
+| <code>bop:flowers2:3</code> || 薰衣草 || Lavender || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:flowers2:4</code> || 一枝黄花 || Goldenrod || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:flowers2:5</code> || 蓝铃花 || Bluebells || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:flowers2:6</code> || 矿工的喜悦 || Miner's Delight || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:flowers2:7</code> || 冰鸢尾 || Icy Iris || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:giant_red</code> || 巨型红花 || Giant Red Flower || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:giant_yellow</code> || 巨型黄花 || Giant Yellow Flower || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>botania:mystical_flowers</code> || 神秘花（16 色） || Mystical flowers (16 colors) || Botania || 罗斯128b（64）
+|-
+| <code>etfuturum:cornflower</code> || 矢车菊 || Cornflower || Et Futurum Requiem || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>etfuturum:lily_of_the_valley</code> || 铃兰 || Lily of the Valley || Et Futurum Requiem || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>etfuturum:pink_petals</code> || 粉红色花簇 || Pink Petals || Et Futurum Requiem || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>minecraft:flower:0</code> || 虞美人 || Poppy || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>minecraft:flower:1</code> || 兰花 || Blue Orchid || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>minecraft:flower:10</code> || 向日葵 || Sunflower || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>minecraft:flower:11</code> || 丁香 || Lilac || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>minecraft:flower:14</code> || 玫瑰丛 || Rose Bush || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>minecraft:flower:15</code> || 牡丹 || Peony || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>minecraft:flower:2</code> || 绒球葱 || Allium || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>minecraft:flower:3</code> || 蓝花美耳草 || Azure Bluet || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>minecraft:flower:4</code> || 红色郁金香 || Red Tulip || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>minecraft:flower:5</code> || 橙色郁金香 || Orange Tulip || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>minecraft:flower:6</code> || 白色郁金香 || White Tulip || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>minecraft:flower:7</code> || 粉红色郁金香 || Pink Tulip || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>minecraft:flower:8</code> || 滨菊 || Oxeye Daisy || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>minecraft:flower:9</code> || 蒲公英 || Dandelion || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>natura:bluebells</code> || 蓝铃花 || Bluebells || Natura || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>thaumcraft:shimmerleaf</code> || 闪耀之花 || Shimmerleaf || Thaumcraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|}
+
+==== 树木 ====
+
+共 47 项。
+
+{| id="chunkbasenh-vegetation-trees" class="wikitable sortable mw-collapsible mw-collapsed" style="width:100%"
+! 植被 ID !! 中文名称 !! English name !! 模组 !! 可查询维度 / 主世界生成模式
+|-
+| <code>bop:appleLeaves:0</code> || 苹果树 || Apple || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:colorizedLeaves1:0</code> || 神圣橡树 || Sacred Oak || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:colorizedLeaves1:1</code> || 红树 || Mangrove || Biomes O' Plenty || 主世界（0）：<code>rwg2</code>
+|-
+| <code>bop:colorizedLeaves1:2</code> || 棕榈树 || Palm || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:colorizedLeaves1:3</code> || 红杉 || Redwood || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:colorizedLeaves2:0</code> || 柳树 || Willow || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:colorizedLeaves2:1</code> || 松树 || Pine || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:colorizedLeaves2:2</code> || 桃花心木 || Mahogany || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:colorizedLeaves2:3</code> || 开花橡树 || Flowering Oak || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:dead</code> || 枯树 || Dead tree || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:fruit:peach</code> || 挂桃子的树 || Peach-bearing tree || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:fruit:pear</code> || 挂梨子的树 || Pear-bearing tree || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:leaves1:0</code> || 黄色秋树 || Yellow Autumn || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:leaves1:1</code> || 竹树 || Bamboo || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:leaves1:2</code> || 魔法树 || Magic || Biomes O' Plenty || 主世界（0）：<code>rwg</code>
+|-
+| <code>bop:leaves1:3</code> || 黑暗树 || Dark || Biomes O' Plenty || 主世界（0）：<code>rwg2</code>
+|-
+| <code>bop:leaves2:0</code> || 垂死树 || Dying || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:leaves2:1</code> || 杉树 || Fir || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:leaves2:3</code> || 橙色秋树 || Orange Autumn || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:leaves3:1</code> || 粉色樱花树 || Pink Cherry || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:leaves3:2</code> || 枫树 || Maple || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:leaves3:3</code> || 白色樱花树 || White Cherry || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:leaves4:0</code> || 地狱皮树 || Hellbark || Biomes O' Plenty || 下界（-1）
+|-
+| <code>bop:leaves4:1</code> || 蓝花楹 || Jacaranda || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>bop:persimmonLeaves:0</code> || 柿子树 || Persimmon || Biomes O' Plenty || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>etfuturum:cherry</code> || 樱花树 || Cherry tree || Et Futurum Requiem || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>ic2:rubber</code> || 橡胶树 || Rubber tree || IndustrialCraft 2 || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>minecraft:acacia</code> || 金合欢 || Acacia || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>minecraft:birch</code> || 白桦 || Birch || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>minecraft:dark_oak</code> || 深色橡树 || Dark oak || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>minecraft:jungle</code> || 丛林树 || Jungle tree || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>minecraft:oak</code> || 橡树 || Oak || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>minecraft:spruce</code> || 云杉 || Spruce || Minecraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>natura:bloodwood</code> || 血木 || Bloodwood || Natura || 下界（-1）
+|-
+| <code>natura:darkwood</code> || 黑暗木 || Darkwood || Natura || 下界（-1）
+|-
+| <code>natura:eucalyptus</code> || 桉树 || Eucalyptus || Natura || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>natura:fusewood</code> || 熔融木 || Fusewood || Natura || 下界（-1）
+|-
+| <code>natura:ghostwood</code> || 幽灵木 || Ghostwood || Natura || 下界（-1）
+|-
+| <code>natura:redwood</code> || 红杉 || Redwood || Natura || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>natura:sakura</code> || 樱花树 || Sakura || Natura || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>natura:tigerwood</code> || 虎纹木 || Tigerwood || Natura || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>thaumcraft:greatwood</code> || 宏伟之木 || Greatwood || Thaumcraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>thaumcraft:silverwood</code> || 银树 || Silverwood || Thaumcraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>twilightforest:canopy</code> || 苍穹树 || Canopy tree || Twilight Forest || 暮色森林（7）
+|-
+| <code>twilightforest:darkwood</code> || 黑暗树 || Darkwood canopy || Twilight Forest || 暮色森林（7）
+|-
+| <code>twilightforest:mangrove</code> || 暮色红树 || Twilight mangrove || Twilight Forest || 暮色森林（7）
+|-
+| <code>twilightforest:rainbow</code> || 彩虹橡树 || Rainbow oak || Twilight Forest || 暮色森林（7）
+|}
+
+==== 菜园 ====
+
+共 12 项。
+
+{| id="chunkbasenh-vegetation-gardens" class="wikitable sortable mw-collapsible mw-collapsed" style="width:100%"
+! 植被 ID !! 中文名称 !! English name !! 模组 !! 可查询维度 / 主世界生成模式
+|-
+| <code>harvestcraft:berrygarden</code> || 浆果菜园 || Berry Garden || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:desertgarden</code> || 沙漠菜园 || Desert Garden || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>harvestcraft:gourdgarden</code> || 瓜类菜园 || Gourd Garden || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:grassgarden</code> || 草本菜园 || Grass Garden || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:groundgarden</code> || 根茎菜园 || Ground Garden || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:herbgarden</code> || 香草菜园 || Herb Garden || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:leafygarden</code> || 叶菜菜园 || Leafy Garden || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:mushroomgarden</code> || 蘑菇菜园 || Mushroom Garden || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:stalkgarden</code> || 茎秆菜园 || Stalk Garden || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:textilegarden</code> || 纺织菜园 || Textile Garden || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:tropicalgarden</code> || 热带菜园 || Tropical Garden || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:watergarden</code> || 水生菜园 || Water Garden || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|}
+
+==== 果树 ====
+
+共 35 项。
+
+{| id="chunkbasenh-vegetation-fruit-trees" class="wikitable sortable mw-collapsible mw-collapsed" style="width:100%"
+! 植被 ID !! 中文名称 !! English name !! 模组 !! 可查询维度 / 主世界生成模式
+|-
+| <code>harvestcraft:almond</code> || 杏仁树 || Almond || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:apple</code> || 苹果树 || Apple || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:apricot</code> || 杏树 || Apricot || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:avocado</code> || 牛油果树 || Avocado || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:banana</code> || 香蕉树 || Banana || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:cashew</code> || 腰果树 || Cashew || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:cherry</code> || 樱桃树 || Cherry || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:chestnut</code> || 板栗树 || Chestnut || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:cinnamon</code> || 肉桂树 || Cinnamon || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:coconut</code> || 椰子树 || Coconut || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:date</code> || 枣椰树 || Date || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:dragonfruit</code> || 火龙果树 || Dragonfruit || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:durian</code> || 榴莲树 || Durian || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:fig</code> || 无花果树 || Fig || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:gooseberry</code> || 醋栗树 || Gooseberry || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:grapefruit</code> || 西柚树 || Grapefruit || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:lemon</code> || 柠檬树 || Lemon || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:lime</code> || 酸橙树 || Lime || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:mango</code> || 芒果树 || Mango || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:maple</code> || 枫树 || Maple || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>harvestcraft:nutmeg</code> || 肉豆蔻树 || Nutmeg || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:orange</code> || 柑橘树 || Orange || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:papaya</code> || 木瓜树 || Papaya || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:paperbark</code> || 白千层树 || Paperbark || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:peach</code> || 桃子树 || Peach || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:pear</code> || 梨树 || Pear || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:pecan</code> || 山核桃树 || Pecan || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:peppercorn</code> || 胡椒树 || Peppercorn || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:persimmon</code> || 柿子树 || Persimmon || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:pistachio</code> || 开心果树 || Pistachio || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:plum</code> || 李子树 || Plum || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:pomegranate</code> || 石榴树 || Pomegranate || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:starfruit</code> || 杨桃树 || Starfruit || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:vanillabean</code> || 香草树 || Vanilla || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:walnut</code> || 核桃树 || Walnut || Pam's HarvestCraft || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|}
+
+=== 潘马斯作物（layer=biome）ID 速查表 ===
+
+以下列出全部 61 种可查询作物，同时列出对应的种子与作物方块 ID。输入任一兼容 ID 都会自动匹配能产出该作物的菜园，并高亮这些菜园对应的生物群系。此表覆盖当前菜园掉落表中的植物产物；果树请查上方“果树”表。
+
+<pre>{{ChunkbaseNH|dim=0|worldgen=rwg2|layer=biome|poi=harvestcraft:tomatoItem|filter=true}}</pre>
+例如 <code>harvestcraft:tomatoseedItem</code>、<code>harvestcraft:pamtomatoCrop</code> 与 <code>harvestcraft:tomatoItem</code> 的筛选结果相同，均来自茎秆菜园。
+
+{| id="chunkbasenh-crop-ids" class="wikitable sortable mw-collapsible mw-collapsed" style="width:100%"
+! 作物 ID !! 中文 / English name !! 种子 / 作物方块 ID（兼容） !! 对应菜园 !! 可查询维度 / 主世界生成模式
+|-
+| <code>harvestcraft:artichokeItem</code> || 朝鲜蓟<br>Artichoke || <code>harvestcraft:pamartichokeCrop</code><br><code>harvestcraft:artichokeseedItem</code> || 叶菜菜园<br><code>harvestcraft:leafygarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:asparagusItem</code> || 芦笋<br>Asparagus || <code>harvestcraft:pamasparagusCrop</code><br><code>harvestcraft:asparagusseedItem</code> || 草本菜园<br><code>harvestcraft:grassgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:bambooshootItem</code> || 竹笋<br>Bamboo Shoot || <code>harvestcraft:pambambooshootCrop</code><br><code>harvestcraft:bambooshootseedItem</code> || 草本菜园<br><code>harvestcraft:grassgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:barleyItem</code> || 大麦<br>Barley || <code>harvestcraft:pambarleyCrop</code><br><code>harvestcraft:barleyseedItem</code> || 草本菜园<br><code>harvestcraft:grassgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:beanItem</code> || 大豆<br>Beans || <code>harvestcraft:pambeanCrop</code><br><code>harvestcraft:beanseedItem</code> || 茎秆菜园<br><code>harvestcraft:stalkgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:beetItem</code> || 甜菜<br>Beet || <code>harvestcraft:pambeetCrop</code><br><code>harvestcraft:beetseedItem</code> || 根茎菜园<br><code>harvestcraft:groundgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:bellpepperItem</code> || 甜椒<br>Bellpepper || <code>harvestcraft:pambellpepperCrop</code><br><code>harvestcraft:bellpepperseedItem</code> || 茎秆菜园<br><code>harvestcraft:stalkgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:blackberryItem</code> || 黑莓<br>Blackberry || <code>harvestcraft:pamblackberryCrop</code><br><code>harvestcraft:blackberryseedItem</code> || 浆果菜园<br><code>harvestcraft:berrygarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:blueberryItem</code> || 蓝莓<br>Blueberry || <code>harvestcraft:pamblueberryCrop</code><br><code>harvestcraft:blueberryseedItem</code> || 浆果菜园<br><code>harvestcraft:berrygarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:broccoliItem</code> || 西兰花<br>Broccoli || <code>harvestcraft:pambroccoliCrop</code><br><code>harvestcraft:broccoliseedItem</code> || 叶菜菜园<br><code>harvestcraft:leafygarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:brusselsproutItem</code> || 芽甘蓝<br>Brussel Sprout || <code>harvestcraft:pambrusselsproutCrop</code><br><code>harvestcraft:brusselsproutseedItem</code> || 叶菜菜园<br><code>harvestcraft:leafygarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:cabbageItem</code> || 卷心菜<br>Cabbage || <code>harvestcraft:pamcabbageCrop</code><br><code>harvestcraft:cabbageseedItem</code> || 叶菜菜园<br><code>harvestcraft:leafygarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:cactusfruitItem</code> || 仙人掌果<br>Cactus Fruit || <code>harvestcraft:pamcactusfruitCrop</code><br><code>harvestcraft:cactusfruitseedItem</code> || 沙漠菜园<br><code>harvestcraft:desertgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code>
+|-
+| <code>harvestcraft:candleberryItem</code> || 蜡杨梅<br>Candleberry || <code>harvestcraft:pamcandleberryCrop</code><br><code>harvestcraft:candleberryseedItem</code> || 浆果菜园<br><code>harvestcraft:berrygarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:cantaloupeItem</code> || 哈密瓜<br>Cantaloupe || <code>harvestcraft:pamcantaloupeCrop</code><br><code>harvestcraft:cantaloupeseedItem</code> || 瓜类菜园<br><code>harvestcraft:gourdgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:cauliflowerItem</code> || 花椰菜<br>Cauliflower || <code>harvestcraft:pamcauliflowerCrop</code><br><code>harvestcraft:cauliflowerseedItem</code> || 叶菜菜园<br><code>harvestcraft:leafygarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:celeryItem</code> || 芹菜<br>Celery || <code>harvestcraft:pamceleryCrop</code><br><code>harvestcraft:celeryseedItem</code> || 香草菜园<br><code>harvestcraft:herbgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:chilipepperItem</code> || 红辣椒<br>Chili Pepper || <code>harvestcraft:pamchilipepperCrop</code><br><code>harvestcraft:chilipepperseedItem</code> || 茎秆菜园<br><code>harvestcraft:stalkgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:coffeebeanItem</code> || 咖啡豆<br>Coffee Beans || <code>harvestcraft:pamcoffeebeanCrop</code><br><code>harvestcraft:coffeeseedItem</code> || 香草菜园<br><code>harvestcraft:herbgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:cornItem</code> || 玉米<br>Corn || <code>harvestcraft:pamcornCrop</code><br><code>harvestcraft:cornseedItem</code> || 草本菜园<br><code>harvestcraft:grassgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:cottonItem</code> || 棉花<br>Cotton || <code>harvestcraft:pamcottonCrop</code><br><code>harvestcraft:cottonseedItem</code> || 纺织菜园<br><code>harvestcraft:textilegarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:cranberryItem</code> || 蔓越莓<br>Cranberry || <code>harvestcraft:pamcranberryCrop</code><br><code>harvestcraft:cranberryseedItem</code> || 水生菜园<br><code>harvestcraft:watergarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:cucumberItem</code> || 黄瓜<br>Cucumber || <code>harvestcraft:pamcucumberCrop</code><br><code>harvestcraft:cucumberseedItem</code> || 瓜类菜园<br><code>harvestcraft:gourdgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:curryleafItem</code> || 咖哩叶<br>Curry Leaf || <code>harvestcraft:pamcurryleafCrop</code><br><code>harvestcraft:curryleafseedItem</code> || 热带菜园<br><code>harvestcraft:tropicalgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:ediblerootItem</code> || 食用根<br>Edible Root || — || 香草菜园<br><code>harvestcraft:herbgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:eggplantItem</code> || 茄子<br>Eggplant || <code>harvestcraft:pameggplantCrop</code><br><code>harvestcraft:eggplantseedItem</code> || 茎秆菜园<br><code>harvestcraft:stalkgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:garlicItem</code> || 大蒜<br>Garlic || <code>harvestcraft:pamgarlicCrop</code><br><code>harvestcraft:garlicseedItem</code> || 香草菜园<br><code>harvestcraft:herbgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:gingerItem</code> || 姜<br>Ginger || <code>harvestcraft:pamgingerCrop</code><br><code>harvestcraft:gingerseedItem</code> || 香草菜园<br><code>harvestcraft:herbgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:grapeItem</code> || 葡萄<br>Grape || <code>harvestcraft:pamgrapeCrop</code><br><code>harvestcraft:grapeseedItem</code> || 浆果菜园<br><code>harvestcraft:berrygarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:kiwiItem</code> || 猕猴桃<br>Kiwi || <code>harvestcraft:pamkiwiCrop</code><br><code>harvestcraft:kiwiseedItem</code> || 热带菜园<br><code>harvestcraft:tropicalgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:leekItem</code> || 韭葱<br>Leek || <code>harvestcraft:pamleekCrop</code><br><code>harvestcraft:leekseedItem</code> || 叶菜菜园<br><code>harvestcraft:leafygarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:lettuceItem</code> || 生菜<br>Lettuce || <code>harvestcraft:pamlettuceCrop</code><br><code>harvestcraft:lettuceseedItem</code> || 叶菜菜园<br><code>harvestcraft:leafygarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:mustardseedsItem</code> || 芥末种子<br>Mustard Seeds || <code>harvestcraft:pammustardseedsCrop</code><br><code>harvestcraft:mustardseedItem</code> || 香草菜园<br><code>harvestcraft:herbgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:oatsItem</code> || 燕麦<br>Oats || <code>harvestcraft:pamoatsCrop</code><br><code>harvestcraft:oatsseedItem</code> || 草本菜园<br><code>harvestcraft:grassgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:okraItem</code> || 秋葵<br>Okra || <code>harvestcraft:pamokraCrop</code><br><code>harvestcraft:okraseedItem</code> || 茎秆菜园<br><code>harvestcraft:stalkgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:onionItem</code> || 洋葱<br>Onion || <code>harvestcraft:pamonionCrop</code><br><code>harvestcraft:onionseedItem</code> || 根茎菜园<br><code>harvestcraft:groundgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:parsnipItem</code> || 防风草<br>Parsnip || <code>harvestcraft:pamparsnipCrop</code><br><code>harvestcraft:parsnipseedItem</code> || 根茎菜园<br><code>harvestcraft:groundgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:peanutItem</code> || 花生<br>Peanut || <code>harvestcraft:pampeanutCrop</code><br><code>harvestcraft:peanutseedItem</code> || 根茎菜园<br><code>harvestcraft:groundgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:peasItem</code> || 豌豆<br>Peas || <code>harvestcraft:pampeasCrop</code><br><code>harvestcraft:peasseedItem</code> || 茎秆菜园<br><code>harvestcraft:stalkgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:pineappleItem</code> || 凤梨<br>Pineapple || <code>harvestcraft:pampineappleCrop</code><br><code>harvestcraft:pineappleseedItem</code> || 热带菜园<br><code>harvestcraft:tropicalgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:radishItem</code> || 白萝卜<br>Radish || <code>harvestcraft:pamradishCrop</code><br><code>harvestcraft:radishseedItem</code> || 根茎菜园<br><code>harvestcraft:groundgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:raspberryItem</code> || 树莓<br>Raspberry || <code>harvestcraft:pamraspberryCrop</code><br><code>harvestcraft:raspberryseedItem</code> || 浆果菜园<br><code>harvestcraft:berrygarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:rhubarbItem</code> || 大黄<br>Rhubarb || <code>harvestcraft:pamrhubarbCrop</code><br><code>harvestcraft:rhubarbseedItem</code> || 根茎菜园<br><code>harvestcraft:groundgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:riceItem</code> || 水稻<br>Rice || <code>harvestcraft:pamriceCrop</code><br><code>harvestcraft:riceseedItem</code> || 水生菜园<br><code>harvestcraft:watergarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:rutabagaItem</code> || 芜菁甘蓝<br>Rutabaga || <code>harvestcraft:pamrutabagaCrop</code><br><code>harvestcraft:rutabagaseedItem</code> || 根茎菜园<br><code>harvestcraft:groundgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:ryeItem</code> || 黑麦<br>Rye || <code>harvestcraft:pamryeCrop</code><br><code>harvestcraft:ryeseedItem</code> || 草本菜园<br><code>harvestcraft:grassgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:scallionItem</code> || 青葱<br>Scallion || <code>harvestcraft:pamscallionCrop</code><br><code>harvestcraft:scallionseedItem</code> || 叶菜菜园<br><code>harvestcraft:leafygarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:seaweedItem</code> || 海带<br>Seaweed || <code>harvestcraft:pamseaweedCrop</code><br><code>harvestcraft:seaweedseedItem</code> || 水生菜园<br><code>harvestcraft:watergarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:sesameseedsItem</code> || 芝麻<br>Sesame Seeds || <code>harvestcraft:pamsesameseedsCrop</code><br><code>harvestcraft:sesameseedsseedItem</code> || 热带菜园<br><code>harvestcraft:tropicalgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:soybeanItem</code> || 黄豆<br>Soybean || <code>harvestcraft:pamsoybeanCrop</code><br><code>harvestcraft:soybeanseedItem</code> || 茎秆菜园<br><code>harvestcraft:stalkgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:spiceleafItem</code> || 香料叶<br>Spice Leaf || <code>harvestcraft:pamspiceleafCrop</code><br><code>harvestcraft:spiceleafseedItem</code> || 香草菜园<br><code>harvestcraft:herbgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:spinachItem</code> || 菠菜<br>Spinach || <code>harvestcraft:pamspinachCrop</code><br><code>harvestcraft:spinachseedItem</code> || 叶菜菜园<br><code>harvestcraft:leafygarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:strawberryItem</code> || 草莓<br>Strawberry || <code>harvestcraft:pamstrawberryCrop</code><br><code>harvestcraft:strawberryseedItem</code> || 浆果菜园<br><code>harvestcraft:berrygarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:sweetpotatoItem</code> || 番薯<br>Sweet Potato || <code>harvestcraft:pamsweetpotatoCrop</code><br><code>harvestcraft:sweetpotatoseedItem</code> || 根茎菜园<br><code>harvestcraft:groundgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:tealeafItem</code> || 茶叶<br>Tea Leaf || <code>harvestcraft:pamtealeafCrop</code><br><code>harvestcraft:teaseedItem</code> || 香草菜园<br><code>harvestcraft:herbgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:tomatoItem</code> || 番茄<br>Tomato || <code>harvestcraft:pamtomatoCrop</code><br><code>harvestcraft:tomatoseedItem</code> || 茎秆菜园<br><code>harvestcraft:stalkgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:turnipItem</code> || 大头菜<br>Turnip || <code>harvestcraft:pamturnipCrop</code><br><code>harvestcraft:turnipseedItem</code> || 根茎菜园<br><code>harvestcraft:groundgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:waterchestnutItem</code> || 孛荠<br>Water Chestnut || <code>harvestcraft:pamwaterchestnutCrop</code><br><code>harvestcraft:waterchestnutseedItem</code> || 水生菜园<br><code>harvestcraft:watergarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:whitemushroomItem</code> || 白蘑菇<br>White Mushroom || <code>harvestcraft:pamwhitemushroomCrop</code><br><code>harvestcraft:whitemushroomseedItem</code> || 蘑菇菜园<br><code>harvestcraft:mushroomgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:wintersquashItem</code> || 笋瓜<br>Winter Squash || <code>harvestcraft:pamwintersquashCrop</code><br><code>harvestcraft:wintersquashseedItem</code> || 瓜类菜园<br><code>harvestcraft:gourdgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|-
+| <code>harvestcraft:zucchiniItem</code> || 西葫芦<br>Zucchini || <code>harvestcraft:pamzucchiniCrop</code><br><code>harvestcraft:zucchiniseedItem</code> || 瓜类菜园<br><code>harvestcraft:gourdgarden</code> || 主世界（0）：<code>rwg2</code> / <code>rwg</code><br>暮色森林（7）
+|}
+
+<!-- ChunkbaseNH biome reference end -->
+
+<!-- ChunkbaseNH POI reference end -->
+
+<templatedata>
+{"description":"GTNH 文章内种子地图","params":{"worldgen":{"label":"主世界生成模式","type":"string","suggestedvalues":["rwg2-291","rwg2","rwg"]},"dim":{"label":"维度 ID","type":"number"},"layer":{"label":"图层","type":"string","suggestedvalues":["structure","ore","fluid","biome"]},"poi":{"label":"兴趣点 ID（逗号分隔）","type":"string"},"seed":{"label":"世界种子（保留完整整数）","type":"string"},"zoom":{"label":"缩放倍数","type":"number"},"coords":{"label":"中心坐标（x,z）","type":"string","example":"271,-311"},"x":{"label":"中心 X","type":"number"},"z":{"label":"中心 Z","type":"number"},"filter":{"label":"允许筛选指定兴趣点","type":"string","suggestedvalues":["true","false"]}}}
+</templatedata>
+</noinclude>

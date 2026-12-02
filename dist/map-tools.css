@@ -1,0 +1,59 @@
+/* Compact map overlays. The Wiki supplies OreUI controls and theme colors.
+   The same controls remain legible in the standalone and offline maps. */
+.map-tools[hidden],.map-tools [hidden]{display:none!important}
+.map-tools{
+  --ore-frame-background:var(--well,#e6e8eb);--ore-frame-foreground:var(--ui-text,#242425);
+  --menu-accent:var(--brand-primary,#4a72a4);
+  --menu-line:color-mix(in srgb,currentColor 22%,transparent);
+  --ore-frame-unit:1px;box-sizing:border-box;z-index:16;padding:8px;
+  background:var(--ore-frame-background);color:var(--ore-frame-foreground);
+  border:2px solid var(--ui-border,#343538);box-shadow:inset 0 2px #ffffff65,0 3px 0 #0007;
+  font:14px/1.35 var(--ore-font-body,"Segoe UI","Microsoft YaHei",sans-serif);
+  text-align:start;overflow:auto;overscroll-behavior:contain;
+}
+.map-tools header{position:static;display:flex;align-items:center;gap:8px;margin:0;padding:4px 4px 8px;background:transparent;color:inherit;border:0;height:auto}
+.map-tools header img,.map-tools li img{width:20px;height:20px;object-fit:contain;image-rendering:pixelated}
+.map-tools .ui-icon{width:12px;height:12px;background:currentColor;border:1px solid #0006}
+.map-tools button{--ore-control-height:32px;--ore-button-font-size:14px;display:flex;align-items:center;gap:8px;min-height:32px;
+  padding:4px 8px;border-radius:0;text-align:start;color:inherit;cursor:pointer;font:inherit}
+.map-tools button:focus-visible{outline:2px solid var(--ui-focus,#247b31);outline-offset:-3px}
+#map-context-menu{
+  position:fixed;z-index:17;display:grid;gap:0;
+  width:min(204px,calc(100% - 16px));max-height:calc(100% - 16px);padding:5px;
+}
+:is(#map-context-menu,#verification-panel) header{margin:0 7px 3px;padding:6px 2px 8px;border-bottom:1px solid var(--menu-line)}
+#map-context-menu [role="separator"]{height:1px;margin:4px 9px;background:var(--menu-line)}
+:is(#map-context-menu,#verification-panel) button{
+  position:relative;appearance:none;box-sizing:border-box;min-height:30px;
+  justify-content:flex-start;gap:10px;padding:4px 10px;
+  border:0;outline:0;box-shadow:none;text-shadow:none;transform:none;background:transparent;color:inherit;
+}
+#map-context-menu button{width:100%}
+#map-context-menu button:focus,#verification-panel button:is(:hover,:focus-visible){
+  background:color-mix(in srgb,var(--menu-accent) 18%,var(--ore-frame-background));
+}
+#map-context-menu button:focus::before,#verification-panel .verification-point:focus-visible::before{
+  content:"";position:absolute;inset-block:4px;inset-inline-start:0;width:3px;background:var(--menu-accent);
+}
+:is(#map-context-menu,#verification-panel) button:active{background:color-mix(in srgb,var(--menu-accent) 28%,var(--ore-frame-background))}
+:is(#map-context-menu,#verification-panel) svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;flex:none}
+#verification-panel{position:absolute;left:0;top:0;width:min(310px,calc(100% - 16px));margin:0;padding:5px}
+#verification-panel header{justify-content:space-between;padding-block:1px 4px;padding-inline-end:0}
+#verification-panel .verification-icon{position:static;display:flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;padding:0}
+#verification-panel .verification-summary{padding:5px 9px 7px}
+#verification-panel p{margin:0;overflow-wrap:anywhere}
+#verification-panel .verification-status,#verification-panel .verification-coordinates{font-size:.88em;color:var(--ui-text-muted,inherit)}
+#verification-panel .verification-status{margin-top:2px}
+#verification-panel ol{list-style:none;margin:0 7px;padding:3px 0 0;border-top:1px solid var(--menu-line)}
+#verification-panel ol:empty{display:none}
+#verification-panel li{display:flex;align-items:center;margin:0;padding:2px 0;gap:2px}
+#verification-panel .verification-point{flex:1;min-width:0;padding:4px 2px;gap:8px}
+#verification-panel .verification-label{display:grid;gap:1px;min-width:0;text-align:start;overflow-wrap:anywhere}
+#verification-panel .verification-coordinates{font-variant-numeric:tabular-nums}
+#verification-panel .verification-absent{min-height:30px;gap:8px;padding-inline:2px}
+#verification-panel .verification-absent svg{width:20px;color:var(--ui-text-muted,inherit)}
+@media(pointer:coarse){
+  #map-context-menu button,#verification-panel button{min-height:40px}
+  #verification-panel .verification-icon{width:40px;height:40px}
+}
+@media(forced-colors:active){:is(#map-context-menu,#verification-panel) button:focus-visible{outline:2px solid Highlight;outline-offset:-2px}}

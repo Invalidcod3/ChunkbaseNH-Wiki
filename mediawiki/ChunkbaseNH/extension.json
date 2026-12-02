@@ -1,0 +1,27 @@
+{
+  "name": "ChunkbaseNH",
+  "version": "0.2.0",
+  "author": ["InvalidCode"],
+  "description": "Embed a client-side GTNH seed map using the ChunkbaseNH template.",
+  "license-name": "GPL-3.0-only",
+  "type": "parserhook",
+  "requires": {"MediaWiki": ">= 1.43.0"},
+  "AutoloadClasses": {"ChunkbaseNHHooks": "Hooks.php"},
+  "ExtensionMessagesFiles": {"ChunkbaseNHMagic": "Magic.php"},
+  "Hooks": {"ParserFirstCallInit": "ChunkbaseNHHooks::onParserFirstCallInit"},
+  "config": {"ChunkbaseNHEmbedUrl": {"value": "", "description": "Administrator-controlled absolute HTTP(S) URL to embed.html."}},
+  "ResourceModules": {
+    "ext.chunkbasenh": {
+      "scripts": ["resources/bootstrap.js"]
+    },
+    "ext.chunkbasenh.styles": {
+      "styles": ["resources/style.css"]
+    },
+    "ext.chunkbasenh.controls": {
+      "scripts": ["resources/loader.js"],
+      "dependencies": ["oojs-ui-core", "oojs-ui-widgets", "mediawiki.util"]
+    }
+  },
+  "ResourceFileModulePaths": {"localBasePath": "", "remoteExtPath": "ChunkbaseNH"},
+  "manifest_version": 2
+}

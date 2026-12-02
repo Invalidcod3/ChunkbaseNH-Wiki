@@ -1,0 +1,37 @@
+:root{font:14px/1.5 "Segoe UI Variable Text","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color-scheme:dark;color:#edf0f5;background:#181a1d}
+:root[data-theme="wiki"]{color-scheme:light;color:#333;background:#eaf2f8}
+:root[data-theme="wiki"] button{color:#2a4b8d;background:#fff;border-color:#a2a9b1}
+:root[data-theme="wiki"] button:hover{background:#eaf2f8}
+:root[data-theme="wiki"] #detail,:root[data-theme="wiki"] #notice,:root[data-theme="wiki"] #biome-name,:root[data-theme="wiki"] #scale-label{background:#fffffff2;color:#333;border-color:#a2a9b1}
+:root[data-theme="wiki"] #zoom-controls{border-color:#a2a9b1}
+html,body,main{margin:0;width:100%;height:100%;overflow:hidden}main{position:relative}*{box-sizing:border-box}
+canvas{display:block;width:100%;height:100%;touch-action:pan-y;outline-offset:-3px;cursor:grab}canvas:active{cursor:grabbing}
+button{font:inherit;cursor:pointer;color:#edf0f5;background:#191f29;border:1px solid #525862;border-radius:4px}button:hover{background:#292f3b}button:focus-visible,canvas:focus-visible{outline:2px solid #8fb4ff;outline-offset:-3px}
+#scale{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);height:12px;border:2px solid #edf0f5;border-top:0;filter:drop-shadow(0 1px 2px #000);text-align:center;pointer-events:none}#scale-label{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#191f29e8;border-radius:3px;color:#edf0f5;font-size:11px;padding:2px 8px}
+#coordinates{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#detail{position:absolute;top:26px;left:32px;max-width:calc(100% - 64px);min-height:40px;display:flex;align-items:center;gap:8px;padding:6px;background:#191f29f2;border:1px solid #525862;border-radius:4px}
+#detail-icon{flex:none;image-rendering:pixelated}#detail-text{min-width:0;font-size:14px;font-weight:500;overflow-wrap:anywhere;white-space:pre-line}
+#detail button{flex:none;width:32px;height:32px;border:0;padding:5px}#detail-close{font-size:24px;line-height:1}#detail-copy::before{content:"";display:block;width:22px;height:22px;background:currentColor;mask:url(./assets/ui/copy.svg) center/contain no-repeat}
+#zoom-controls{position:absolute;right:30px;bottom:28px;display:flex;flex-direction:column;box-shadow:0 2px 10px #0004;border:1px solid #525862;border-radius:4px;overflow:hidden}
+#zoom-controls button{width:48px;height:52px;border:0;border-bottom:1px solid #525862;border-radius:0;font-size:30px;line-height:1}#zoom-controls #home{border:0;font-size:26px}
+#notice{position:absolute;pointer-events:none;left:16px;bottom:12px;margin:0;max-width:calc(100% - 108px);padding:4px 8px;background:#191f29ed;color:#cdd4df;font-size:12px;border-radius:3px}
+@media(max-width:540px){#detail{top:12px;left:12px;max-width:calc(100% - 24px)}#zoom-controls{right:12px;bottom:16px}}
+[hidden]{display:none!important}
+
+/* Plain map overlay, deliberately independent of the host control library. */
+#map-info{position:absolute;z-index:3;top:14px;right:14px;max-width:calc(100% - 28px);color:var(--ui-text,#edf0f5);background:var(--well,#191f29f2);border:1px solid var(--ui-line-strong,#525862);border-radius:5px;box-shadow:0 2px 8px #0002;font-size:13px}
+#map-info summary{cursor:pointer;padding:9px 12px;min-height:38px;user-select:none}
+#map-info summary:focus-visible{outline:2px solid var(--brand-primary,#8fb4ff);outline-offset:-3px;border-radius:5px}
+#map-info[open]{width:210px}
+.map-info-content{padding:0 12px 12px;max-height:min(330px,65vh);overflow:auto;overscroll-behavior:contain}
+.map-legend-empty{color:var(--ui-text-muted,#adb8c7)}
+.map-legend{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.map-legend li{display:flex;align-items:center;gap:8px;overflow-wrap:anywhere;min-height:24px}
+.map-legend-symbol{flex:none;width:22px;height:22px;object-fit:contain;image-rendering:pixelated;border-radius:2px}
+.map-legend-symbol.map-legend-fluid{width:28px;height:28px;border:3px solid;padding:2px;background:var(--well,#191f29)}
+#detail{top:14px;left:18px;max-width:calc(100% - 258px)}
+@media(max-width:540px){#map-info[open]{width:200px}.map-info-content{max-height:210px}#detail{top:62px;left:12px;max-width:calc(100% - 24px)}}
+
+@media(min-width:541px){#zoom-controls button{width:36px;height:38px;font-size:24px}#zoom-controls #home{font-size:21px}}
+#biome-name{display:none}
+@media(min-width:541px){#biome-name{display:block;position:absolute;right:12px;bottom:5px;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;pointer-events:none;border-radius:3px;padding:2px 6px;background:#191f29e8;color:#cdd4df;font-size:12px;line-height:16px}}

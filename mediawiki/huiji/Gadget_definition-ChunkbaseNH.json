@@ -1,0 +1,21 @@
+{
+  "settings": {
+    "rights": [],
+    "default": false,
+    "hidden": false,
+    "skins": [],
+    "category": "",
+    "package": false,
+    "actions": [],
+    "supportsUrlLoad": true
+  },
+  "module": {
+    "scripts": ["ChunkbaseNH.js"],
+    "styles": ["ChunkbaseNH.css"],
+    "peers": [],
+    "dependencies": ["ext.gadget.AsyncRequester", "ext.gadget.OreUI", "mediawiki.api", "mediawiki.util"],
+    "messages": [],
+    "type": "",
+    "datas": []
+  }
+}

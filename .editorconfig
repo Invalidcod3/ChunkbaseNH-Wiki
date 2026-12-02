@@ -6,11 +6,7 @@ end_of_line = lf
 insert_final_newline = true
 trim_trailing_whitespace = true
 
-[*.{java,kt,kts}]
-indent_style = tab
-indent_size = 4
-
-[gtnh-worker/src/main/java/**/*.java]
+[*.java]
 indent_style = space
 indent_size = 4
 

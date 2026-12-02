@@ -1,0 +1,8 @@
+/* Local preview host tokens, not a copy of the OreUI library. */
+:root { --brand-primary:#4a72a4; --well:#f4f6f9; --ui-surface-alt:#e6e8eb; --ui-text:#242425; --ui-text-muted:#58585a; --ui-text-faint:#8c8d90; --ui-line-strong:#8c8d90; color-scheme:light; }
+:root[data-gtnh-color-scheme="dark"] { --brand-primary:#264380; --well:#1b2740; --ui-surface-alt:#2e374d; --ui-text:#c6cad9; --ui-text-muted:#a4abc3; --ui-text-faint:#737ca1; --ui-line-strong:#586285; color-scheme:dark; }
+:root[data-gtnh-color-scheme="eye"] { --well:#f1e9d2; --ui-surface-alt:#e9ded0; --ui-text:#333; --ui-line-strong:#b9aa90; }
+body { margin:0; background:var(--well); color:var(--ui-text); font:14px/1.5 "Segoe UI Variable Text","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; }
+.preview-page { max-width:1180px; margin:0 auto; }
+.preview-map { max-width:100%; margin:0 auto; }
+.preview-map :is(.chunkbasenh-huiji,.chunkbasenh-wiki-source).calc-card { margin:0!important; }

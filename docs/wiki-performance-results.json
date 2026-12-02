@@ -1,0 +1,33 @@
+{
+  "date": "2026-09-22",
+  "environment": "Local Windows desktop, Codex in-app browser, actual MediaWiki 1.43.9 / PHP 8.3.33, loopback network, no CPU/network throttling",
+  "scenario": "Main_Page initial viewport, dim=0 layer=structure poi=AE2_METEORITE zoom=1 seed=0, 8 results",
+  "scope": "Map-host response bodies only; excludes Wiki HTML, skin, OOUI, probes and protocol overhead",
+  "coldHttp": {
+    "before": {"requests": 144, "bodyBytes": 2372702, "gzipEstimatedBytes": 541925, "structureImages": 62},
+    "after": {"requests": 62, "bodyBytes": 986302, "gzipEstimatedBytes": 207673, "structureImages": 1}
+  },
+  "timing": {
+    "method": "Navigation to first POI result message, three reloads with MediaWiki debug=1 to prevent baseline/optimized module-cache mixing; not full raster completion or a production speed benchmark",
+    "beforeMs": [6873, 5373, 5499],
+    "afterMs": [6255, 5853, 6080],
+    "beforeMedianMs": 5499,
+    "afterMedianMs": 6080,
+    "conclusion": "No first-result speedup demonstrated; optimized median is 581 ms slower in this local diagnostic run"
+  },
+  "observedLayoutShift": {
+    "method": "Sum of non-input layout shifts observed after the probe starts; not a complete CLS session-window score",
+    "before": [0.12688567652112248, 0.13873501549519757, 0.13873501549519757],
+    "after": [0.0007001007580676003, 0.0007001007580676003, 0.0007001007580676003]
+  },
+  "longTasks": {"supported": true, "observedBefore": 0, "observedAfter": 0, "limitation": "Cannot claim reduction in blocking; no >50ms tasks occurred in the monitored intervals on this device"},
+  "releaseCache": {
+    "version": "aa6cf5dad7c88d598af9",
+    "cold": {"requests": 52, "transferredBodyBytes": 168210, "gzip": true, "firstResultMs": 6305},
+    "warm": {"requests": 1, "transferredBodyBytes": 0, "status": 304, "path": "embed.html", "firstResultMs": 5945},
+    "resultCountBoth": 8,
+    "method": "Two separate navigations on same Wiki in same browser; immutable versioned assets retained in normal browser cache"
+  },
+  "resourceProfiles": {"fullPlusAsteroidsBytes": 511267, "overworldFluidShardBytes": 794, "overworldOreShardBytes": 19291, "parityCasesPassed": 164},
+  "testsPassed": 569
+}

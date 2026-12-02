@@ -1,122 +1,96 @@
-# Amidst-GTNH
+# ChunkbaseNH-Wiki
 
-当前正式版：**v0.3**。安装方法、主要更新与精度说明见 [v0.3 Release 说明](docs/release-v0.3.md)。
+面向 MediaWiki 文章嵌入的 GTNH 种子地图工作区，继承关系为：
 
-这是面向 GTNH 的 Amidst 分支。主程序通过一个独立的Worker
-模组读取 GTNH 运行时注册信息，并显示主世界、下界、末地、
-暮色森林和多个太空维度的生物群系与结构预测。
+`Amidst-GTNH → Amidst-GTNH-Web（Chunkbase-GTNH）→ ChunkbaseNH-Wiki`
 
-项目主要由Codex编写，有很多问题，欢迎发PR来完善代码。目前预测结
-果应视为地图辅助信息；已经加载的区块会使用Minecraft 内存中的群系
-数据，未生成区域则由当前模组和配置重放生成算法。
+当前已实现 MediaWiki 模板、薄扩展、原生 OOUI 控件和独立地图嵌入入口；本地 Demo 使用 MediaWiki 1.43.9 的 Vector 2022 皮肤。原独立网页保留作为引擎验证与 UI 重绘参考。尚未部署到生产。
 
-## 功能
-- 主世界的生物群系和主要结构定位。
-- 下界的生物群系和结构定位。
-- 末地的HEE生物群系和结构定位，包括龙研的混沌岛屿。小行星矿脉。
-- 星系的主要星球和地牢等结构定位。
-- 稀有矿脉定位，钼和硫铟铜和暗物质。
-- 批量导出坐标，或直接导入到旅行地图内。
+调用方式：
 
-## 使用方法
-
-1. 将 `amidst-gtnh-worker-v0.3.jar` 放入 GTNH 的 `mods` 目录。
-2. 启动 GTNH 到主菜单即可。Worker 首次生成的配置默认 `enabled=true`，
-   当次启动即生效，无需为生成配置再重启一次。已有配置中主动设置的
-   `enabled=false` 仍会保留；需要启用时请在启动前改为 `true`。
-3. 直接双击渲染器 JAR 即进入 GTNH 模式，也可执行根目录
-   的 `run-gtnh-amidst.bat`，或使用：
-
-```powershell
-java -jar build/release/amidst-gtnh-biomes-v0.3.jar
+```wikitext
+{{ChunkbaseNH|dim=[维度ID]|layer=[图层]|poi=[结构名/流体名/矿脉名]|zoom=[放大倍数]}}
 ```
 
-GTNH 模式下可以直接添加 `-gtnh-worker-port`、`-gtnh-worker-token` 等参数，
-无需先写 `-gtnh-worker`；旧的 `-gtnh-worker` 参数仍然兼容。
+上面的方括号表示占位说明。显式填写 `dim`、`layer`、`poi`（以及可选 `seed`）后隐藏对应控件；省略或留空时允许读者选择。POI 优先使用英文 ID，兼容中文名称，多项用逗号分隔；`filter=true` 显示限定于这些 POI 的筛选菜单。未指定种子时随机初始化。放大倍数输入框始终隐藏，地图可直接拖动，使用加减按钮或滚轮缩放。
 
-可以先开 Viewer，再启动 GTNH。Worker 未监听时，Viewer 会持续等待，每隔
-2 秒重试；游戏仍在加载、握手尚未完成时也会继续等待，连接成功后自动打开
-地图窗口，无需重启 Viewer。配置明确为 `enabled=false` 时，需要在 GTNH
-启动前将其改为 `true`；Viewer 不会代替游戏启用 Worker。
+## 部署准备（0.2.0）
 
-Windows 双击 JAR（由 `javaw.exe` 启动）时，会自动打开原生控制台，显示原有
-标准输出、错误输出和异常堆栈。关闭地图窗口后，控制台保留输出，可手动关闭控制台窗口。
-使用 `java -jar` 启动时继续使用当前控制台或输出重定向。GTNH 模式默认将应用日志追加到 JAR
-旁的 `viewer.log`，该位置不可写时使用用户目录的 `amidst-viewer.log`；
-也可通过 `-log <文件路径>` 指定。等待期间可用控制台的 `Ctrl+C` 结束 Viewer。
+执行 `npm run build:release` 和 `npm run verify:release`，得到独立 Wiki 安装包、匹配的静态地图包、完整可重建源码包及校验和。详见 [Wiki 部署、验收与回滚](docs/wiki-deployment.md)。生产不需要运行本地 Demo 或上传整个源码工作区。
 
-也可以双击 `run-gtnh-amidst.bat`（测试包内为 `run-viewer.bat`）；
-脚本会保留控制台输出，退出后按任意键关闭。
+源码职责：`mediawiki/` 负责解析函数、控件与模板；`dist/` 是地图维护源码；`tests/` 是回归检查；`tools/` 保留构建、校准与维护工具；`docs/` 区分当前部署说明和历史审计。`runtime/` 是本机校准运行时，`.demo/` 是本地演示和临时验证，`artifacts/` 是可重新生成的交付物，后三者不进入 Git。安装包通过明确文件清单与源码、演示环境隔离。
 
-原版 Amidst 的 Minecraft profile 模式只能通过命令行显式开启：
+## Demo Wiki
 
-```powershell
-java -jar build/release/amidst-gtnh-biomes-v0.3.jar -vanilla
-```
-
-`-profile`、`-mcjar`、`-mcjson` 需要与 `-vanilla` 一起使用。
-请配套更新主程序与 Worker；两端协议版本不兼容时会明确报错。
-
-v43 修复地图信息框和其他自绘文字的中文方块显示，改用支持系统字形回退的字体。只需替换 Viewer，与 v42 Worker（协议 21）兼容。见 [v43 字体修复说明](docs/gtnh-v43-fonts.md)。
-
-v42 新增简体中文／英语切换，以及矿脉、流体的类型、高度、最低 L/Op、点位模式和数量上限等条件导出。见 [v42 使用说明](docs/gtnh-v42-language-export.md)。协议升级到 21，须配套更新两端。
-
-v41 修复未加载维度被探矿目录遗漏的问题，恢复星系等探矿入口与维度方块图标，并排除没有资源和 POI 的维度。见 [v41 维度说明](docs/gtnh-v41-dimensions.md)。
-
-v40 将矿脉、流体名称筛选改为按当前维度目录下拉选择，并增加逐区块最低 L/Op 筛选。详见 [v40 筛选说明](docs/gtnh-v40-filters.md)。
-
-v39 新增 Structure / Ores / Fluid 标点模式、矿脉与流体探矿、运行时维度图标及 24 个额外探矿维度。探矿精度和背景限制见 [v39 探矿使用与精度说明](docs/gtnh-v39-prospecting.md)。
-
-v38 加速罗斯 128b / Deep Dark 的最终群系采样，并补齐罗斯区块生成器的群系替换。见 [调用链、性能与维护说明](docs/gtnh-v38-dimensions.md)。
-保留 v37 根据真实 JFR 采样优化的 RWG 网格复用、游戏 tick 时间预算和结构预测续算；准确底图完成后即可显示。
-性能对照、维护入口及限制见 [v37 性能修复说明](docs/gtnh-v37-performance.md)，精度策略沿用 [v36 自适应精算](docs/gtnh-v36-adaptive.md)。
-
-v35 修复瓦片刷新时的黑块，优化临时地形填充和原生调用，并缓存整张瓦片的纯预测结果。
-性能证据与维护入口见 [v35 黑块与性能说明](docs/gtnh-v35-performance.md)。
-
-v34 按区块调用实际 RWG/BOP 的地形与地表回调，统一取得最终群系；主世界光标停留后会异步查询
-精确方块群系，并与地图的 4×4 采样值分开显示。新增已加载区块的预测对照工具。
-实际 GTNH 调用链、端口实测和维护说明见 [主世界群系准确性](docs/gtnh-biome-accuracy.md)。
-
-v32 修复单人存档按 ESC 暂停后 Worker 停止处理查询的问题。预测继续在内置
-服务器线程执行，世界仍保持暂停。本次需要替换 Worker 并重启游戏；协议仍为 18，
-可继续使用 v31 Viewer。入口、日志与测试步骤见 [Worker 排障说明](docs/worker-troubleshooting.md)。
-
-v31 增加了最多 256 张近期瓦片的结果缓存和图层续算，并按已生成区域的边界
-传播权重来选择下一张瓦片。保留 v29 的 RWG 算法优化和 v30 的并发限制。
-缓存、边界权重、维护入口及调试方法见 [地图预测性能说明](docs/gtnh-performance.md)。
-
-## 构建
-
-仓库提供统一的 Gradle 构建入口。它会运行 Amidst 测试、打包可执行主程序、
-独立构建并重混淆 Forge worker，然后把两个匹配的 JAR 放入
-`build/release/`。
-
-Windows：
-
-```powershell
-.\build.bat
-```
-
-Linux/macOS：
+当前本地演示入口：[ChunkbaseNH Demo](http://127.0.0.1:8088/index.php?title=Main_Page)。
 
 ```sh
-./build.sh
+npm run demo:setup
+npm run demo
 ```
 
-完整的环境要求、版本规则和单独构建 worker 的方法见
-[BUILDING.md](BUILDING.md)。worker 的源码布局说明见
-[gtnh-worker/README.md](gtnh-worker/README.md)。
-崩溃、连接和发布归档的排查步骤见 [Worker 排障说明](docs/worker-troubleshooting.md)。
+首次在 Windows 安装演示环境时，先执行 `tools/download-demo.ps1`，从官方来源下载便携 PHP 和 MediaWiki。依赖、SQLite 数据库及本地账户信息位于被 Git 忽略的 `.demo/`。演示仅监听本机，不更改系统 PHP 或生产 Wiki。
 
-注：BUILDING.md 和 gtnh-worker/README.md 目前都是 Codex 总结的，未来会
-考虑完善构建和架构细节，方便进一步维护或开发。
+安装、参数和操作说明见 [MediaWiki 接入文档](docs/mediawiki-migration.md)。
 
-## 运行要求
+- [本次清理与来源记录](docs/workspace-cleanup.md)
+- [导入文件校验清单](docs/upstream-snapshot.json)
+- [继承的 Web 文档索引](docs/index.md)
+- [村庄预测算法同步](docs/village-prediction.md)
+- [RWG2 Smooth 移植与底部模式选择](docs/rwg2-wiki-port.md)
 
-- 构建环境：Worker 模组需用 Java 21 构建，Amidst 可用 Java 21 或 Java 25 构建。
-- Amidst 主程序：Java 17 或更高版本。
-- worker 运行环境：目前2.9.x相关版本可用，2.8.x 或 2.7.x 暂未测试，大概率也是可用的。
+## 本工作区使用方法
 
-worker 绑定本机回环地址(LocalHosts)，不会主动向外网开放服务。端口和共享口令可以在
-`amidstgtnhworker.cfg` 或对应的 JVM 参数中配置。
+需要 Node.js 22 或以上版本，无需安装第三方 npm 运行依赖：
+
+```sh
+npm run dev
+npm run check
+npm test
+```
+
+`npm run dev` 在 `http://127.0.0.1:4173/` 提供 `dist/` 基础引擎。完整环境的函数包保存在本地 `runtime/`，不纳入 Git；基础引擎不能替代完整环境。
+
+```sh
+npm run build:release
+npm run verify:release
+```
+
+完整构建会将当前 `dist/` 与 `runtime/` 合并到 `artifacts/release-build-*/cloudflare/`，具体路径写入 `artifacts/release-report.json`。构建不会发布网站。当前 ZIP 文件名沿用上游的 `chunkbase-gtnh-*`，Wiki 专用打包将在嵌入入口实现后调整。
+
+本地已从 Web 工作区复制 GTNH 2.9.0-beta-3 对应的浏览器函数包；新克隆本工作区时，仍需取得匹配的 `runtime/`。完整构建源码 ZIP 会携带它。
+
+## 继承的 Web 基础
+
+面向 GregTech: New Horizons 的浏览器种子地图。提供生物群系、结构、矿脉与流体筛选；地图计算在浏览器内完成，无需应用后端。
+
+- 完整校准包包含 GTNH 2.9.0-beta-3 环境的 42 个维度底图与 41 个资源维度。
+- 兴趣点、矿脉、流体、生物群系筛选，Roguelike 地牢按八种类型独立筛选。
+- Amidst 风格图标、坐标网格与点位信息；双击 X/Z 编辑坐标并跳转。
+- GPU 加速、计算线程数与算力分配设置；中文和英文界面。
+- 深色界面、可折叠筛选面板、浏览器本地偏好保存；窄屏仅作基础适配。
+
+预测基于所附环境的生成规则，不能保证与不同模组版本、配置、已生成区块或存档修改一致。部分结构显示候选位置。导出与存档导入的底层代码保留，当前界面暂不提供入口。
+
+改变游戏环境需要重新采集与校准，见 [环境重建](docs/local-delivery.md)；继承的打包流程见 [发布说明](docs/release.md)。
+
+## 目录
+
+Wiki 嵌入的按需加载、版本缓存、线程生命周期和对照验证见 [Wiki 性能说明](docs/wiki-performance.md)。
+
+| 目录 | 内容 |
+| --- | --- |
+| `dist/` | 手工维护的网页源码、引擎和界面素材，不是可删除的构建缓存 |
+| `tests/` | 可独立运行的 Node.js 回归测试与固定参考数据 |
+| `tools/` | 构建、验证、采集和素材导入工具；采集工具的外部依赖见对应文档 |
+| `deploy/cloudflare/` | Cloudflare 响应头和 404 页面 |
+| `docs/` | 架构、功能、验证与历史开发记录 |
+| `runtime/` | 完整源码发布附件中附带的已编译浏览器函数及必要环境数据 |
+
+游戏 JAR、存档、原始采集会话、连接凭据、编译缓存和本机诊断文件不进入发布包。
+
+## 制作与许可
+
+网页作者：**InvalidCode**。基于 [Amidst-GTNH](https://github.com/Invalidcod3/Amidst-GTNH) 与 Amidst 的工作；Amidst 原作者为 Skidoodle（skiphs），并包含其他贡献者的工作。感谢 GTNH、各模组作者及维护团队，矿物译名参考 Kiwi 的 [Translation-of-GTNH](https://github.com/Kiwi233/Translation-of-GTNH)。
+
+网页代码遵循 [GPL-3.0](LICENSE)。第三方代码、素材与译文保留各自来源及许可，详见 [来源说明](dist/NOTICE.md)。

@@ -1,0 +1,24 @@
+name: Check source
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: npm run check
+      - run: npm test
+      - run: npm run check:wiki-performance
+      - run: php tests/mediawiki-parser.test.php
+      - run: node --check mediawiki/ChunkbaseNH/resources/loader.js
+      - run: node --check mediawiki/ChunkbaseNH/resources/bootstrap.js
+      - run: npm run build

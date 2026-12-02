@@ -1,0 +1,24 @@
+/* Frame-specific layout; the Wiki's OreUI library draws each control. */
+.chunkbasenh-ore-map { --ore-font-body:"Segoe UI Variable Text","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif; --ore-font-display:var(--ore-font-body); }
+.chunkbasenh-ore-map [hidden] { display:none!important; }
+.chunkbasenh-ore-map #map-info { background:none; border:0; border-radius:0; box-shadow:none; }
+.chunkbasenh-ore-map #map-info summary { --ore-control-height:40px; --ore-button-font-size:14px; display:flex; align-items:center; gap:9px; width:100%; min-width:88px; padding-inline:12px; list-style:none; }
+.chunkbasenh-ore-map #map-info summary::-webkit-details-marker { display:none; }
+.chunkbasenh-ore-map .chunkbasenh-legend-chevron { flex:none; width:7px; height:7px; border-right:2px solid currentColor; border-bottom:2px solid currentColor; transform:rotate(-45deg); }
+.chunkbasenh-ore-map #map-info[open] .chunkbasenh-legend-chevron { transform:translateY(-2px) rotate(45deg); }
+.chunkbasenh-ore-map #map-info summary:focus-visible { border-radius:0; }
+.chunkbasenh-ore-map .map-info-content.ore-frame { --ore-frame-unit:1px; --ore-frame-background:var(--ui-surface-alt,#e6e8eb); --ore-frame-foreground:var(--ui-text,#242425); margin-top:4px; padding:12px; }
+.chunkbasenh-ore-map .map-legend { gap:10px; }
+.chunkbasenh-ore-map #map-context-menu.ore-frame { position:fixed; display:grid; padding:5px; }
+.chunkbasenh-ore-map #verification-panel.ore-frame { position:absolute; display:block; padding:5px; }
+.chunkbasenh-ore-map .map-tools.ore-frame { --ore-frame-unit:1px; --ore-frame-background:var(--well,#e6e8eb); --ore-frame-foreground:var(--ui-text,#242425); }
+.chunkbasenh-ore-map #zoom-controls { border:0; border-radius:0; box-shadow:none; overflow:visible; gap:3px; }
+.chunkbasenh-ore-map #zoom-controls .ore-button { --ore-control-height:38px; --ore-button-font-size:24px; width:36px; height:38px; padding-inline:0; border:0; }
+.chunkbasenh-ore-map #zoom-controls #home { --ore-button-font-size:21px; }
+.chunkbasenh-ore-map #detail.ore-frame { --ore-frame-background:var(--well, var(--ore-color-gray-20)); --ore-frame-highlight:color-mix(in srgb, var(--ore-frame-background), white 20%); --ore-frame-shadow:color-mix(in srgb, var(--ore-frame-background), black 25%); --ore-frame-foreground:var(--ui-text, #242425); position:absolute; display:flex; border:0; border-radius:0; padding:8px 8px 12px; }
+.chunkbasenh-ore-map #detail .ore-button { --ore-control-height:32px; width:32px; height:32px; padding-inline:5px; }
+.chunkbasenh-ore-map #detail-close { --ore-button-font-size:24px; }
+.chunkbasenh-ore-map #detail-copy::before { width:auto; height:auto; mask:none; background:none; }
+.chunkbasenh-ore-map .chunkbasenh-detail-copy-icon { display:block; width:22px; height:22px; background:currentColor; mask:var(--chunkbasenh-copy-icon) center/contain no-repeat; }
+.chunkbasenh-ore-map :is(#notice,#biome-name,#scale-label) { background:var(--well, #e6e8eb); color:var(--ui-text, #242425); border-radius:0; }
+@media(max-width:540px) { .chunkbasenh-ore-map #zoom-controls .ore-button { --ore-control-height:52px; --ore-button-font-size:30px; width:48px; height:52px; } }

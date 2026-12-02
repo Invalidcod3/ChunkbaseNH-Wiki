@@ -1,0 +1,32 @@
+{
+  "name": "chunkbasenh-wiki",
+  "version": "0.2.0",
+  "private": true,
+  "packageManager": "pnpm@11.25.0",
+  "type": "module",
+  "license": "GPL-3.0-only",
+  "description": "GTNH browser map foundation for the ChunkbaseNH MediaWiki template",
+  "author": "InvalidCode",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:huiji": "node tools/build-huiji.mjs",
+    "demo:setup": "node tools/setup-demo.mjs",
+    "demo": "node tools/start-demo.mjs",
+    "dev": "node tools/serve.mjs",
+    "check": "node tools/check.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:wiki": "node --test tests/wiki-*.test.mjs tests/map-link.test.mjs tests/lazy-native.test.mjs",
+    "verify:huiji": "node tools/prepare-huiji-textures.mjs && node tools/build-huiji-source.mjs && node tools/build-huiji-native.mjs && node --test tests/release/huiji.test.mjs && node tools/verify-huiji-browser.mjs",
+    "check:wiki-performance": "node tools/check-wiki-performance.mjs",
+    "build": "node tools/build.mjs",
+    "build:release": "node tools/build-release.mjs",
+    "verify:release": "node tools/verify-release.mjs"
+  },
+  "devDependencies": {
+    "es-module-lexer": "^3.0.2",
+    "esbuild": "^0.28.2",
+    "pngjs": "^7.0.0"
+  }
+}

@@ -1,0 +1,10 @@
+此页面用于验证 ChunkbaseNH 文章内地图。预测环境为 GTNH 2.9.0-beta-3。
+
+== 主世界结构 ==
+{{ChunkbaseNH|dim=0|layer=structure|poi=AE2_METEORITE,VILLAGE|filter=true}}
+
+== 矿脉 ==
+{{ChunkbaseNH|dim=0|layer=ore|seed=0}}
+
+== 自由探索 ==
+{{ChunkbaseNH}}

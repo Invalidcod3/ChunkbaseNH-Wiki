@@ -1,0 +1,12 @@
+错误参数会得到明确提示，不会静默展示其他资源。
+
+== 无效缩放（Wiki 解析时校验） ==
+{{ChunkbaseNH|dim=0|zoom=0}}
+
+== 不存在的 POI（环境目录校验） ==
+{{ChunkbaseNH|dim=0|layer=ore|poi=不存在的矿脉}}
+
+== 不存在的维度（环境目录校验） ==
+{{ChunkbaseNH|dim=999999|layer=structure}}
+
+[[Main Page|返回演示首页]]

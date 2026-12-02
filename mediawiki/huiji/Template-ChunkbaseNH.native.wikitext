@@ -1,0 +1,563 @@
+<includeonly>{{#invoke:ChunkbaseNH|main}}</includeonly><noinclude>
+在文章内嵌入 GTNH 种子地图。完整地图程序、计算线程、图片和数据均由本 Wiki 承载；在隔离的内嵌文档中运行，不依赖外部地图站。滚动到地图附近时加载，离开可见区域后暂停计算。
+<pre>{{ChunkbaseNH|dim=0|layer=structure|poi=AE2_METEORITE,VILLAGE|filter=true}}</pre>
+* dim：维度 ID。初始维度，省略为主世界。
+* layer：structure（结构）、ore（矿脉）、fluid（流体）、biome（生物群系）。初始图层，省略为结构。
+* worldgen：初始主世界模式，可填 rwg、rwg2 或 rwg2-291，对应 RWG-Alpha、2.9.0 或 2.9.1+。
+* poi：当前维度和图层的英文 ID，兼容精确中文名称；多项用逗号分隔，最多 32 项。省略时使用原版地图的默认筛选（高密度节点、祭坛、刷怪笼候选默认关闭，可在筛选面板开启）。
+* seed：有符号 64 位整数。省略时随机生成；显式填写 0 表示种子 0。
+* zoom：初始缩放倍数，0.125–32，默认 1。
+* coords：初始中心坐标，格式为 <code>x,z</code>，例如 <code>coords=271,-311</code>。两个值均为 ±29,999,000 内的整数；填写后优先于单独的 x、z，仍允许读者拖动或修改中心坐标。
+* x、z：兼容原有的独立坐标参数，未填写 coords 时生效，默认 0。
+* filter：保留旧调用兼容性，完整地图始终提供筛选面板，无需填写。
+所有参数仅指定初始状态；完整地图始终允许修改种子、维度、图层和筛选。地图预测对应所附 GTNH 环境，不能保证与其他版本或修改过的存档一致。
+如果此模板出现问题，欢迎联系：[[User:InvalidCode]]
+<!-- ChunkbaseNH POI reference begin -->
+
+== 兴趣点 ID 中英对照 ==
+
+以下列表对应当前部署的 GTNH 2.9.0-beta-3 地图环境。将 ID 填入 <code>poi</code>，并搭配对应的 <code>dim</code> 和 <code>layer</code>。多项以英文逗号分隔，单次最多 32 项；省略 <code>poi</code> 时采用原版默认筛选，可在地图筛选面板中开启其他类型。
+
+中文、英文名称可用于精确匹配；为避免同名歧义，建议复制表格中的 ID。标为“候选”的位置仍需进入游戏确认。
+
+=== 结构（layer=structure） ===
+
+<code>STRONGHOLD</code> 是要塞（末影之眼图标）；<code>VANILLA_SPAWNER_DUNGEON</code> 是原版刷怪笼地牢候选。LootGames 地牢与 Roguelike 地牢使用各自的 ID。
+
+<pre>{{ChunkbaseNH|dim=0|layer=structure|poi=STRONGHOLD,VANILLA_SPAWNER_DUNGEON|filter=true}}</pre>
+
+==== 主世界 ====
+
+{| class="wikitable sortable" style="width:100%"
+! 兴趣点 ID !! 中文名称 !! English name !! 适用维度（dim）
+|-
+| <code>WORLD_SPAWN</code> || 世界出生点 || World spawn || 主世界（0）
+|-
+| <code>STRONGHOLD</code> || 要塞 || Stronghold || 主世界（0）
+|-
+| <code>MINESHAFT</code> || 废弃矿井 || Mineshaft || 主世界（0）
+|-
+| <code>VILLAGE</code> || 村庄候选 || Village candidate || 主世界（0）
+|-
+| <code>LOOTGAMES_DUNGEON</code> || LootGames 地牢 || LootGames dungeon || 主世界（0）
+|-
+| <code>TINKERS_SLIME_ISLAND</code> || 史莱姆空岛 || Slime island || 主世界（0）
+|-
+| <code>AE2_METEORITE</code> || AE2 陨石候选 || AE2 meteorite candidate || 主世界（0）
+|-
+| <code>ROGUELIKE_DUNGEON</code> || Roguelike 地牢 || Roguelike dungeon || 主世界（0）
+|-
+| <code>THAUMCRAFT_AURA_NODE</code> || 灵气节点 || Aura node || 主世界（0）
+|-
+| <code>THAUMCRAFT_ELDRITCH_ALTAR</code> || 邪术祭坛 || Eldritch altar || 主世界（0）
+|-
+| <code>VANILLA_SPAWNER_DUNGEON</code> || 刷怪笼候选 || Spawner dungeon candidate || 主世界（0）
+|-
+| <code>ROGUELIKE_DUNGEON_DESERT</code> || Roguelike 地牢－沙漠 || Roguelike dungeon — Desert || 主世界（0）
+|-
+| <code>ROGUELIKE_DUNGEON_FOREST</code> || Roguelike 地牢－森林 || Roguelike dungeon — Forest || 主世界（0）
+|-
+| <code>ROGUELIKE_DUNGEON_ICE</code> || Roguelike 地牢－冰原 || Roguelike dungeon — Ice || 主世界（0）
+|-
+| <code>ROGUELIKE_DUNGEON_JUNGLE</code> || Roguelike 地牢－丛林 || Roguelike dungeon — Jungle || 主世界（0）
+|-
+| <code>ROGUELIKE_DUNGEON_MESA</code> || Roguelike 地牢－恶地 || Roguelike dungeon — Mesa || 主世界（0）
+|-
+| <code>ROGUELIKE_DUNGEON_MOUNTAIN</code> || Roguelike 地牢－山地 || Roguelike dungeon — Mountain || 主世界（0）
+|-
+| <code>ROGUELIKE_DUNGEON_PLAINS</code> || Roguelike 地牢－平原 || Roguelike dungeon — Plains || 主世界（0）
+|-
+| <code>ROGUELIKE_DUNGEON_SWAMP</code> || Roguelike 地牢－沼泽 || Roguelike dungeon — Swamp || 主世界（0）
+|}
+
+
+==== 下界 ====
+
+{| class="wikitable sortable" style="width:100%"
+! 兴趣点 ID !! 中文名称 !! English name !! 适用维度（dim）
+|-
+| <code>NETHER_FORTRESS</code> || 下界要塞 || Nether fortress || 下界（-1）
+|-
+| <code>TINKERS_NETHER_SLIME_ISLAND</code> || 下界史莱姆空岛 || Nether slime island || 下界（-1）
+|-
+| <code>AUTOMAGY_NETHER_SPIRE</code> || Automagy 下界尖塔 || Automagy Nether spire || 下界（-1）
+|}
+
+
+==== 末地 ====
+
+{| class="wikitable sortable" style="width:100%"
+! 兴趣点 ID !! 中文名称 !! English name !! 适用维度（dim）
+|-
+| <code>HEE_BIOME_ISLAND</code> || HEE 生物群系岛 || HEE biome island || 末地（1）
+|-
+| <code>HEE_DUNGEON_TOWER</code> || HEE 地牢塔 || HEE dungeon tower || 末地（1）
+|-
+| <code>DRACONIC_CHAOS_ISLAND</code> || 混沌岛 || Chaos island || 末地（1）
+|-
+| <code>END_NAQUADAH_ASTEROID</code> || 硅岩小行星 || Naquadah asteroid || 末地（1）
+|-
+| <code>END_SCHEELITE_ASTEROID</code> || 白钨矿小行星 || Scheelite asteroid || 末地（1）
+|-
+| <code>END_PLATINUM_ASTEROID</code> || 铂小行星 || Platinum asteroid || 末地（1）
+|}
+
+
+==== 暮色森林 ====
+
+{| class="wikitable sortable" style="width:100%"
+! 兴趣点 ID !! 中文名称 !! English name !! 适用维度（dim）
+|-
+| <code>TWILIGHT_DARK_TOWER</code> || 黑暗高塔 || Dark Tower || 暮色森林（7）
+|-
+| <code>TWILIGHT_FINAL_CASTLE</code> || 最终城堡 || Final Castle || 暮色森林（7）
+|-
+| <code>TWILIGHT_HEDGE_MAZE</code> || 树篱迷宫 || Hedge Maze || 暮色森林（7）
+|-
+| <code>TWILIGHT_HYDRA_LAIR</code> || 九头蛇巢穴 || Hydra Lair || 暮色森林（7）
+|-
+| <code>TWILIGHT_ICE_TOWER</code> || 极光宫殿 || Ice Tower || 暮色森林（7）
+|-
+| <code>TWILIGHT_KNIGHT_STRONGHOLD</code> || 骑士要塞 || Knight Stronghold || 暮色森林（7）
+|-
+| <code>TWILIGHT_LABYRINTH</code> || 地下迷宫 || Labyrinth || 暮色森林（7）
+|-
+| <code>TWILIGHT_LARGE_HOLLOW_HILL</code> || 大型矿山 || Large Hollow Hill || 暮色森林（7）
+|-
+| <code>TWILIGHT_LICH_TOWER</code> || 巫妖塔 || Lich Tower || 暮色森林（7）
+|-
+| <code>TWILIGHT_MEDIUM_HOLLOW_HILL</code> || 中型矿山 || Medium Hollow Hill || 暮色森林（7）
+|-
+| <code>TWILIGHT_MUSHROOM_TOWER</code> || 蘑菇塔 || Mushroom Tower || 暮色森林（7）
+|-
+| <code>TWILIGHT_NAGA_COURTYARD</code> || 娜迦庭院 || Naga Courtyard || 暮色森林（7）
+|-
+| <code>TWILIGHT_QUEST_GROVE</code> || 任务树丛 || Quest Grove || 暮色森林（7）
+|-
+| <code>TWILIGHT_QUEST_ISLAND</code> || 任务岛 || Quest Island || 暮色森林（7）
+|-
+| <code>TWILIGHT_SMALL_HOLLOW_HILL</code> || 小型矿山 || Small Hollow Hill || 暮色森林（7）
+|-
+| <code>TWILIGHT_TROLL_LAIR</code> || 巨魔洞窟 || Troll Lair || 暮色森林（7）
+|-
+| <code>TWILIGHT_YETI_LAIR</code> || 雪怪巢穴 || Yeti Lair || 暮色森林（7）
+|}
+
+
+==== 其他维度 ====
+
+{| class="wikitable sortable" style="width:100%"
+! 兴趣点 ID !! 中文名称 !! English name !! 适用维度（dim）
+|-
+| <code>MOON_VILLAGE</code> || 月球村庄 || Moon village || 月球（28）
+|-
+| <code>MOON_DUNGEON</code> || 月球地牢 || Moon dungeon || 月球（28）
+|-
+| <code>MARS_DUNGEON</code> || 火星地牢 || Mars dungeon || 火星（29）
+|-
+| <code>MARS_CAVERN</code> || 火星洞穴 || Mars cavern || 火星（29）
+|-
+| <code>CERES_DUNGEON</code> || 谷神星地牢 || Ceres dungeon || 谷神星（42）
+|-
+| <code>IO_DUNGEON</code> || 木卫一地牢 || Io dungeon || 木卫一（36）
+|-
+| <code>ENCELADUS_DUNGEON</code> || 土卫二地牢 || Enceladus dungeon || 土卫二（41）
+|-
+| <code>PROTEUS_DUNGEON</code> || 海卫八地牢 || Proteus dungeon || 海卫八（47）
+|-
+| <code>PLUTO_DUNGEON</code> || 冥王星地牢 || Pluto dungeon || 冥王星（49）
+|-
+| <code>ROSS_128B_RUIN</code> || Ross 128b 遗迹候选 || Ross 128b ruin candidate || 罗斯128b（64）
+|-
+| <code>ANUBIS_ROBOT_VILLAGE</code> || 机器人村庄 || Robot village || 阿努比斯（92）
+|-
+| <code>HORUS_OBSIDIAN_PYRAMID</code> || 黑曜石金字塔 || Obsidian pyramid || 荷鲁斯（93）
+|-
+| <code>HOLLOW_ASTEROID</code> || 空心小行星 || Hollow asteroid || 小行星带（30）
+|-
+| <code>ASTEROID_BASE_HUMAN</code> || 人类基地（兼容候选） || Human base (logical start) || 小行星带（30）
+|-
+| <code>ASTEROID_BASE_MECHANICAL</code> || 机械基地（兼容候选） || Mechanical base (logical start) || 小行星带（30）
+|-
+| <code>ASTEROID_BASE_BIRD</code> || 鸟类基地（兼容候选） || Bird base (logical start) || 小行星带（30）
+|-
+| <code>MEHEN_DARK_MATTER_ASTEROID</code> || 暗物质小行星 || Dark matter asteroid || 迈罕带（95）
+|-
+| <code>DEEP_DARK_DUNGEON</code> || 深暗之域地牢 || Deep Dark dungeon || 漆黑世界（100）
+|}
+
+
+选择 <code>ROGUELIKE_DUNGEON</code> 包含全部 Roguelike 地牢；选择 <code>ROGUELIKE_DUNGEON_DESERT</code> 等子类型只显示对应类型。小行星带三类“兼容候选”基地仅表示原项目兼容逻辑起点，当前整合包并不生成这些基地。
+
+=== 矿脉（layer=ore） ===
+
+此表默认折叠，点击“展开”查看。适用维度列为 <code>dim</code> 数值；同一资源仅列一次。
+
+{| class="wikitable sortable mw-collapsible mw-collapsed" style="width:100%"
+! 兴趣点 ID !! 中文名称 !! English name !! 适用维度（dim）
+|-
+| <code>ore.mix.lignite</code> || 褐煤 || Lignite Coal || 0、32
+|-
+| <code>ore.mix.coal</code> || 煤 || Coal || 0、7
+|-
+| <code>ore.mix.magnetite</code> || 磁铁矿 || Magnetite || 0、7、42、36、81、85、25、94、40
+|-
+| <code>ore.mix.gold</code> || 磁铁矿 &amp; 金 || Magnetite &amp; Gold || 0、1、7、29、49、82、84、85、94、38、45、48
+|-
+| <code>ore.mix.iron</code> || 棕褐铁矿 &amp; 铁 || Brown Limonite &amp; Iron || 0、-1、7、29、42、49、37、43、45、46
+|-
+| <code>ore.mix.cassiterite</code> || 锡 &amp; 锡石 || Tin &amp; Cassiterite || 0、1、7、28、36、85、86、94、39
+|-
+| <code>ore.mix.copper</code> || 黄铜矿 &amp; 铜 || Chalcopyrite &amp; Copper || 0、-1、1、28、42、41、47、81、82、45
+|-
+| <code>ore.mix.salts</code> || 岩盐 &amp; 盐 || Rock Salt &amp; Salt || 0、7、29、85、32
+|-
+| <code>ore.mix.redstone</code> || 红石 || Redstone || 0、-1、29、82、84、86、31、37、39、43
+|-
+| <code>ore.mix.soapstone</code> || 皂石 || Soapstone || 0、7、42、91、92
+|-
+| <code>ore.mix.manganese</code> || 钙铝榴石 &amp; 锰 || Grossular &amp; Manganese || 0、-1、42、36、81、82、31、44、46、48
+|-
+| <code>ore.mix.diamond</code> || 石墨 &amp; 钻石 || Graphite &amp; Diamond || 0、7、47、49、82、86、37、38、43、44
+|-
+| <code>ore.mix.apatite</code> || 磷灰石 || Apatite || 0、7、85
+|-
+| <code>ore.mix.lapis</code> || 蓝金石 &amp; 青金石 || Lazurite &amp; Lapis || 0、7、42、41、84、40
+|-
+| <code>ore.mix.oilsand</code> || 油砂 || Oilsands || 0、85、32
+|-
+| <code>ore.mix.coppertin</code> || 黄铜矿 &amp; 蛭石 || Chalcopyrite &amp; Vermiculite || 0
+|-
+| <code>ore.mix.mineralsand</code> || 玄武岩矿砂 || Basaltic Mineral Sand || 0、91、92、32、35
+|-
+| <code>ore.mix.garnettin</code> || 锡石矿砂 &amp; 锡 || Cassiterite Sand &amp; Tin || 0、31、35
+|-
+| <code>ore.mix.kaolinitezeolite</code> || 高岭石 || Kaolinite || 0、85、90
+|-
+| <code>ore.mix.mica</code> || 蓝晶石 &amp; 云母 || Kyanite &amp; Mica || 0、90、92、32
+|-
+| <code>ore.mix.dolomite</code> || 白云石 || Dolomite || 0、90、92
+|-
+| <code>ore.mix.tetrahedrite</code> || 黝铜矿 || Tetrahedrite || -1、1、29、84、86、31、39、40、43
+|-
+| <code>ore.mix.netherquartz</code> || 下界石英 || Nether Quartz || -1、90、31
+|-
+| <code>ore.mix.sulfur</code> || 硫 || Sulfur || -1、29、36、92、31、38、39、40
+|-
+| <code>ore.mix.molybdenum</code> || 钼铅矿 &amp; 钼 || Wulfenite &amp; Molybdenum || -1、1、7、28、42、47、49、81、37、38、44
+|-
+| <code>ore.mix.quartz</code> || 石英岩 || Quartzite || -1、90
+|-
+| <code>ore.mix.beryllium</code> || 铍 || Beryllium || -1、1、29、42、49、82、83、25、31、39、44
+|-
+| <code>ore.mix.saltpeterelectrotine</code> || 硝石 &amp; 蓝石 || Saltpeter &amp; Electrotine || -1、42、31
+|-
+| <code>ore.mix.nickel</code> || 硅镁镍矿 &amp; 镍 || Garnierite &amp; Nickel || 1、7、29、38、39、40、44、48
+|-
+| <code>asteroid.vein:ore.mix.naquadah</code> || 富集硅岩, 硅岩 || Enriched Naquadah, Naquadah || 1、30、33
+|-
+| <code>asteroid.vein:ore.mix.gold</code> || 金, 钒磁铁矿, 磁铁矿 || Gold, Vanadium Magnetite, Magnetite || 1、30
+|-
+| <code>asteroid.vein:ore.mix.cassiterite</code> || 锡, 锡石 || Tin, Cassiterite || 1、95
+|-
+| <code>asteroid.vein:ore.mix.tetrahedrite</code> || 辉锑矿, 铜, 黝铜矿 || Stibnite, Copper, Tetrahedrite || 1、30、33
+|-
+| <code>asteroid.vein:ore.mix.copper</code> || 铜, 黄铁矿, 铁, 黄铜矿 || Copper, Pyrite, Iron, Chalcopyrite || 1
+|-
+| <code>asteroid.vein:ore.mix.nickel</code> || 镍黄铁矿, 辉钴矿, 镍, 硅镁镍矿 || Pentlandite, Cobaltite, Nickel, Garnierite || 1、95、33
+|-
+| <code>asteroid.vein:ore.mix.platinum</code> || 铱, 铂, 钯, 硫铂矿 || Iridium, Platinum, Palladium, Sheldonite || 1、30、95
+|-
+| <code>asteroid.vein:ore.mix.molybdenum</code> || 钼钙矿, 钼, 辉钼矿, 钼铅矿 || Powellite, Molybdenum, Molybdenite, Wulfenite || 1
+|-
+| <code>asteroid.vein:ore.mix.tungstate</code> || 锂, 钨酸锂, 白钨矿 || Lithium, Tungstate, Scheelite || 1、30、33
+|-
+| <code>asteroid.vein:ore.mix.manganese</code> || 钽铁矿, 软锰矿, 锰铝榴石, 钙铝榴石 || Tantalite, Pyrolusite, Spessartine, Grossular || 1
+|-
+| <code>asteroid.vein:ore.mix.olivine</code> || 海绿石, 橄榄石, 菱镁矿, 膨润土 || Glauconite, Olivine, Magnesite, Bentonite || 1、95
+|-
+| <code>asteroid.vein:ore.mix.lapis</code> || 方解石, 青金石, 方钠石, 蓝金石 || Calcite, Lapis, Sodalite, Lazurite || 1、95
+|-
+| <code>asteroid.vein:ore.mix.beryllium</code> || 钍, 绿宝石, 铍 || Thorium, Emerald, Beryllium || 1
+|-
+| <code>ore.mix.sapphire</code> || 铁铝榴石 &amp; 蓝宝石 || Almandine &amp; Sapphire || 7、93
+|-
+| <code>ore.mix.olivine</code> || 膨润土 &amp; 橄榄石 || Bentonite &amp; Olivine || 7、42、81、83、25、92
+|-
+| <code>ore.mix.aquaignis</code> || 水之魔晶, 火之魔晶 &amp; 琥珀 || Aqua, Ignis &amp; Amber || 7、90
+|-
+| <code>ore.mix.terraaer</code> || 地之魔晶 &amp; 风之魔晶 || Terra &amp; Aer || 7、90
+|-
+| <code>ore.mix.perditioordo</code> || 混沌魔晶 &amp; 秩序魔晶 || Perditio &amp; Ordo || 7、90
+|-
+| <code>ore.mix.tfgalena</code> || 方铅矿 &amp; 冰晶石 || Galena &amp; Cryolite || 7、91、92
+|-
+| <code>ore.mix.bauxite</code> || 铝土矿 || Bauxite || 28、47、49、83、85、25、94、37、38、43、44
+|-
+| <code>ore.mix.monazite</code> || 氟碳镧铈矿 &amp; 独居石 || Bastnasite &amp; Monazite || 28、36、41、82、83、25、94、39、40、44、45、48
+|-
+| <code>ore.mix.galena</code> || 方铅矿 || Galena || 28、29、84、39、43、46、48
+|-
+| <code>ore.mix.titaniumchrome</code> || 钛铁矿 || Ilmenite || 28、47、49、85、86、37、43、44、45
+|-
+| <code>ore.mix.quartzspace</code> || 石英岩 &amp; 石英 || Quartzite &amp; Quartz || 28、29、36、47、85、93、31、38、39
+|-
+| <code>ore.mix.pitchblende</code> || 沥青铀矿 || Pitchblende || 29、36、82、83、84、25、31、38、39、46
+|-
+| <code>ore.mix.tungstate</code> || 白钨矿 &amp; 钨酸锂 || Scheelite &amp; Tungstate || 29、41、49、83、84、25、40、43、45、46、48
+|-
+| <code>ore.mix.desh</code> || 戴斯 || Desh || 29、86、92
+|-
+| <code>ore.mix.heavypentele</code> || 砷 || Arsenic || 29、84、90、32、37、38、44
+|-
+| <code>ore.mix.uranium</code> || 晶质铀矿 &amp; 铀-238 || Uraninite &amp; Uranium 238 || 42、41、47、81、83、25、38、40、43
+|-
+| <code>ore.mix.platinumchrome</code> || 铂 &amp; 钯 || Platinum &amp; Palladium || 42、36、49、94、37、43、45、46
+|-
+| <code>ore.mix.richnuclear</code> || 铀-238 &amp; 钚-239 || Uranium 238 &amp; Plutonium 239 || 42、36、43、45
+|-
+| <code>ore.mix.iridiummytryl</code> || 镍 &amp; 铱 || Nickel &amp; Iridium || 36、41、86、94、37、39、44、48
+|-
+| <code>ore.mix.mytryl</code> || 深空秘银 || Mytryl || 36、92、93
+|-
+| <code>ore.mix.infusedgold</code> || 金 &amp; 注魔金 || Gold &amp; Infused Gold || 36、47、81、83、84、44
+|-
+| <code>ore.mix.luvtantalite</code> || 软锰矿 || Pyrolusite || 36、86
+|-
+| <code>ore.mix.osmium</code> || 镍 &amp; 锇 || Nickel &amp; Osmium || 41、47、49、86、94、32、44、46
+|-
+| <code>ore.mix.ledox</code> || 深铅 || Ledox || 41、93、35
+|-
+| <code>ore.mix.vanadiumgold</code> || 钒 || Vanadium || 41、47、82、84、25、91
+|-
+| <code>ore.mix.neutronium</code> || 中子 || Neutronium || 47、49、81、82、83、84、25、91、48
+|-
+| <code>ore.mix.tungstenirons</code> || 钨 || Tungsten || 47、49、81、82、90、32、46、48
+|-
+| <code>ore.mix.naquadah</code> || 硅岩 || Naquadah || 49、81、82、83、84、91、37、39、44、46
+|-
+| <code>ore.mix.blackplutonium</code> || 黑钚 || Black Plutonium || 49、85、25、93、31、32
+|-
+| <code>ore.mix.uraniumgtnh</code> || 钍 || Thorium || 49、81、82、83、84、48
+|-
+| <code>ore.mix.ross128.Thorianit</code> || 方钍石 || Thorianite || 64
+|-
+| <code>ore.mix.ross128.carbon</code> || 石墨 || Graphite || 64
+|-
+| <code>ore.mix.ross128.bismuth</code> || 辉铋 || Bismuthinite || 64
+|-
+| <code>ore.mix.ross128.TurmalinAlkali</code> || 铝电气石 || Olenite || 64
+|-
+| <code>ore.mix.ross128.Roquesit</code> || 砷黄铁 || Arsenopyrite || 64
+|-
+| <code>ore.mix.ross128.Tungstate</code> || 钨铁 || Ferberite || 64
+|-
+| <code>ore.mix.ross128.CopperSulfits</code> || 久辉铜 || Djurleite || 64
+|-
+| <code>ore.mix.ross128.Forsterit</code> || 镁橄榄石 || Forsterite || 64
+|-
+| <code>ore.mix.ross128.Hedenbergit</code> || 钙铁辉石 || Hedenbergite || 64
+|-
+| <code>ore.mix.ross128.RedZircon</code> || 铁橄榄石 || Fayalite || 64
+|-
+| <code>ore.mix.netherstar</code> || 石榴石矿砂 &amp; 下界之星 || Garnet Sand &amp; Nether Star || 81、83、84、85、93
+|-
+| <code>ore.mix.rareearth</code> || 镉 &amp; 稀土 || Cadmium &amp; Rare Earth || 81、82、84、31
+|-
+| <code>ore.mix.niobium</code> || 铌 || Niobium || 82、84、25、48
+|-
+| <code>ore.mix.garnet</code> || 红石榴石 || Red Garnet || 82、84、25、93
+|-
+| <code>ore.mix.europa</code> || 菱镁矿 || Magnesite || 85、93、35
+|-
+| <code>ore.mix.europacore</code> || 铬 || Chrome || 85、91、35
+|-
+| <code>ore.mix.draconium</code> || 龙 || Draconium || 86、93、94、37、38、40
+|-
+| <code>ore.mix.certusquartz</code> || 赛特斯石英 || Certus Quartz || 90、93
+|-
+| <code>ore.mix.dilithium</code> || 双锂 || Dilithium || 90
+|-
+| <code>ore.mix.platinum</code> || 硫铂矿 &amp; 铂 || Sheldonite &amp; Platinum || 91
+|-
+| <code>ore.mix.quantium</code> || 量子 || Quantium || 91、93、39
+|-
+| <code>ore.mix.callistoice</code> || 木卫四冰 || Callisto Ice || 91、92、45
+|-
+| <code>ore.mix.naquadria</code> || 硅岩 &amp; 超能硅岩 || Naquadah &amp; Naquadria || 91
+|-
+| <code>ore.mix.rutile</code> || 金红石 || Rutile || 92、39、44
+|-
+| <code>ore.mix.infinitycatalyst</code> || 中子 &amp; 无尽催化剂 || Neutronium &amp; Infinity Catalyst || 92
+|-
+| <code>ore.mix.oriharukon</code> || 奥利哈钢 || Oriharukon || 93、38、40
+|-
+| <code>ore.mix.cosmicneutronium</code> || 中子 &amp; 宇宙中子态素 || Neutronium &amp; Cosmic Neutronium || 93
+|-
+| <code>asteroid.vein:ore.mix.bauxite</code> || 钛铁矿, 铝, 铝土矿 || Ilmenite, Aluminium, Bauxite || 30、33
+|-
+| <code>asteroid.vein:ore.mix.titaniumchrome</code> || 珍珠岩, 钙铬榴石, 铬铁矿, 钛铁矿 || Perlite, Uvarovite, Chromite, Ilmenite || 30、95
+|-
+| <code>asteroid.vein:ore.mix.platinumchrome</code> || 钯, 硫铂矿, 铬, 铂 || Palladium, Sheldonite, Chrome, Platinum || 30、95、33
+|-
+| <code>asteroid.vein:ore.mix.nitrogenice</code> || 氢, 氨, 氮 || Hydrogen, Ammonia, Nitrogen || 30、33
+|-
+| <code>asteroid.vein:ore.mix.hydrocarbonice</code> || 碳, 氢, 甲烷 || Carbon, Hydrogen, Methane || 30、33
+|-
+| <code>asteroid.vein:ore.mix.carbonice</code> || 碳, 氧, 二氧化碳 || Carbon, Oxygen, Carbon Dioxide || 30、33
+|-
+| <code>asteroid.vein:ore.mix.hhoice</code> || 氢, 氧 || Hydrogen, Oxygen || 30、33
+|-
+| <code>asteroid.vein:ore.mix.sulfurice</code> || 氧, 硫, 二氧化硫 || Oxygen, Sulfur, Sulfur Dioxide || 30、33
+|-
+| <code>ore.mix.secondlanthanid</code> || 钐 || Samarium || 94、31、32
+|-
+| <code>ore.mix.tengam</code> || 生镃 || Raw Tengam || 94
+|-
+| <code>asteroid.vein:ore.mix.uranium</code> || 铀-238, 晶质铀矿 || Uranium 238, Uraninite || 95、33
+|-
+| <code>asteroid.vein:ore.mix.neutronium</code> || 钛, 硅岩, 精金, 中子 || Titanium, Naquadah, Adamantium, Neutronium || 95、33
+|-
+| <code>asteroid.vein:ore.mix.iridiummytryl</code> || 秘银, 钯, 铱, 镍 || Mithril, Palladium, Iridium, Nickel || 95、33
+|-
+| <code>asteroid.vein:ore.mix.osmium</code> || 镍, 铱, 锇 || Nickel, Iridium, Osmium || 95、33
+|-
+| <code>asteroid.vein:ore.mix.awakeneddraconium</code> || 下界之星, 觉醒龙, 龙 || Nether Star, Awakened Draconium, Draconium || 95
+|-
+| <code>asteroid.vein:ore.mix.pitchblende</code> || 晶质铀矿, 沥青铀矿 || Uraninite, Pitchblende || 33
+|-
+| <code>asteroid.vein:ore.mix.diamond</code> || 煤, 钻石, 石墨 || Coal, Diamond, Graphite || 33
+|-
+| <code>ore.mix.gtpp0</code> || 铁 || Iron || 227
+|-
+| <code>ore.mix.gtpp1</code> || 钇砷铜矿（Cd） || 钇砷铜矿（Cd） || 227
+|-
+| <code>ore.mix.gtpp2</code> || 钇砷铜矿（Nd） || 钇砷铜矿（Nd） || 227
+|-
+| <code>ore.mix.gtpp3</code> || 铈硅石 || 铈硅石 || 227
+|-
+| <code>ore.mix.gtpp4</code> || 镁钛矿 || 镁钛矿 || 227
+|-
+| <code>ore.mix.gtpp5</code> || 黑铝钙石 || 黑铝钙石 || 227
+|-
+| <code>ore.mix.gtpp6</code> || 磷钇矿 || 磷钇矿 || 227
+|-
+| <code>ore.mix.gtpp7</code> || 碲化金铊 || 碲化金铊 || 227
+|-
+| <code>ore.mix.gtpp8</code> || 榍石 || 榍石 || 227
+|-
+| <code>ore.mix.gtpp9</code> || 镧石（Ce） || 镧石（Ce） || 227
+|-
+| <code>ore.mix.gtpp10</code> || 镁钛矿 || 镁钛矿 || 227
+|-
+| <code>ore.mix.gtpp11</code> || 氟石（F） || 氟石（F） || 227
+|-
+| <code>ore.mix.gtpp12</code> || 铈硅石 || 铈硅石 || 227
+|-
+| <code>ore.mix.gtpp13</code> || 冰晶石（F） || 冰晶石（F） || 227
+|-
+| <code>ore.mix.gtpp14</code> || 溴硫铋矿（Br） || 溴硫铋矿（Br） || 227
+|-
+| <code>ore.mix.gtpp15</code> || 氟碳铈矿 || 氟碳铈矿 || 227
+|-
+| <code>ore.mix.gtpp16</code> || 铈钇矿 || 铈钇矿 || 227
+|-
+| <code>ore.mix.gtpp17</code> || 磷铝铈矿 || 磷铝铈矿 || 227
+|-
+| <code>ore.mix.gtpp18</code> || 硅铍钇矿（Ce） || 硅铍钇矿（Ce） || 227
+|-
+| <code>ore.mix.gtpp19</code> || 虚恩 || 虚恩 || 227
+|-
+| <code>ore.mix.ross128ba.tib</code> || 泰伯利亚 || Tiberium || 63
+|-
+| <code>ore.mix.ross128ba.Tungstate</code> || 钨铁 || Ferberite || 63
+|-
+| <code>ore.mix.ross128ba.bart</code> || BArTiMaEuSNeK || BArTiMaEuSNeK || 63
+|-
+| <code>ore.mix.ross128ba.TurmalinAlkali</code> || 铝电气石 || Olenite || 63
+|-
+| <code>ore.mix.ross128ba.Amethyst</code> || 紫水晶 || Amethyst || 63
+|-
+| <code>ore.mix.ross128ba.CopperSulfits</code> || 久辉铜 || Djurleite || 63
+|-
+| <code>ore.mix.ross128ba.RedZircon</code> || 铁橄榄石 || Fayalite || 63
+|-
+| <code>ore.mix.ross128ba.Fluorspar</code> || 方铅矿 || Galena || 63
+|}
+
+
+=== 流体（layer=fluid） ===
+
+此表默认折叠，点击“展开”查看。适用维度列为 <code>dim</code> 数值；同一资源仅列一次。
+
+{| class="wikitable sortable mw-collapsible mw-collapsed" style="width:100%"
+! 兴趣点 ID !! 中文名称 !! English name !! 适用维度（dim）
+|-
+| <code>liquid_light_oil</code> || 轻油 || Light Oil || 0
+|-
+| <code>liquid_medium_oil</code> || 原油 || Raw Oil || 0
+|-
+| <code>oil</code> || 石油 || Petroleum || 0
+|-
+| <code>gas_natural_gas</code> || 天然气 || Natural Gas || 0、64
+|-
+| <code>liquid_heavy_oil</code> || 重油 || Heavy Oil || 0
+|-
+| <code>helium-3</code> || 氦-3 || Helium-3 || 28、37、63
+|-
+| <code>saltwater</code> || 盐水 || Salt Water || 28、29、35、63
+|-
+| <code>chlorobenzene</code> || 氯苯 || Chlorobenzene || 29
+|-
+| <code>molten.lead</code> || 熔融铅 || 熔融铅 || 36、39
+|-
+| <code>carbondioxide</code> || 二氧化碳 || Carbon Dioxide || 36、39
+|-
+| <code>sulfuricacid</code> || 硫酸 || Sulfuric Acid || 36、39
+|-
+| <code>deuterium</code> || 氘 || Deuterium || 47
+|-
+| <code>liquidair</code> || 液态空气 || Liquid Air || 49、81、45
+|-
+| <code>fluorine</code> || 氟 || Fluorine || 49
+|-
+| <code>oxygen</code> || 氧 || Oxygen || 49、45
+|-
+| <code>nitrogen</code> || 氮 || Nitrogen || 49、48
+|-
+| <code>liquid_extra_heavy_oil</code> || 极重油 || Very Heavy Oil || 64、85、32、35
+|-
+| <code>lava</code> || 岩浆 || Lava || 64
+|-
+| <code>ic2distilledwater</code> || 蒸馏水 || 蒸馏水 || 64、85、35
+|-
+| <code>molten.tin</code> || 熔融锡 || 熔融锡 || 82
+|-
+| <code>hydrogen</code> || 氢 || Hydrogen || 85
+|-
+| <code>liquid_hydricsulfur</code> || 硫化氢 || Hydrogen Sulfide || 86
+|-
+| <code>hydrofluoricacid_gt5u</code> || 氢氟酸 || Hydrofluoric Acid || 25
+|-
+| <code>molten.copper</code> || 熔融铜 || 熔融铜 || 31
+|-
+| <code>unknowwater</code> || 不明液体 || 不明液体 || 32
+|-
+| <code>molten.iron</code> || 熔融铁 || 熔融铁 || 37
+|-
+| <code>ethane</code> || 乙烷 || Ethane || 44
+|-
+| <code>methane</code> || 甲烷 || Methane || 44
+|-
+| <code>carbonmonoxide</code> || 一氧化碳 || Carbon Monoxide || 46
+|-
+| <code>ethylene</code> || 乙烯 || Ethylene || 48
+|}
+
+
+<!-- ChunkbaseNH POI reference end -->
+
+<templatedata>
+{"description":"GTNH 文章内种子地图","params":{"worldgen":{"label":"初始主世界模式","type":"string","suggestedvalues":["rwg","rwg2","rwg2-291"]},"dim":{"label":"维度 ID","type":"number"},"layer":{"label":"图层","type":"string","suggestedvalues":["structure","ore","fluid","biome"]},"poi":{"label":"兴趣点 ID（逗号分隔）","type":"string"},"seed":{"label":"世界种子（保留完整整数）","type":"string"},"zoom":{"label":"缩放倍数","type":"number"},"coords":{"label":"中心坐标（x,z）","type":"string","example":"271,-311"},"x":{"label":"中心 X","type":"number"},"z":{"label":"中心 Z","type":"number"},"filter":{"label":"旧版兼容参数（完整地图始终可筛选）","type":"string","suggestedvalues":["true","false"]}}}
+</templatedata>
+</noinclude>

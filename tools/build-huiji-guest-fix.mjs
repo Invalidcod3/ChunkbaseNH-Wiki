@@ -1,0 +1,16 @@
+import {readFile,writeFile} from 'node:fs/promises';
+const dir=new URL('../artifacts/huiji-source/',import.meta.url);
+const preflight=process.argv.includes('--preflight');
+const old=JSON.parse(await readFile(new URL(preflight?'release-before-preflight.json':'release-before-guest-fix.json',dir)));
+const release=JSON.parse(await readFile(new URL('release.json',dir)));
+const textures=process.argv.includes('--textures');
+const changed=release.pages.filter(p=>old.pages.find(q=>p.title===q.title)?.sha256!==p.sha256).filter(p=>!textures||['map.js','lazy-marker-images.js','wiki-environment.js','wiki-manifest.json'].includes(p.path));
+const xml=await readFile(new URL('source-pages.xml',dir),'utf8');
+let result=xml.slice(0,xml.indexOf('<page>'));
+const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+for(const block of xml.matchAll(/<page>[\s\S]*?<\/page>/g))if(changed.some(p=>block[0].includes('<title>'+escape(p.title)+'</title>')))result+=block[0]+'\n';
+const html=await readFile(new URL('Html-ChunkbaseNH.html',dir),'utf8');
+if(!textures)result+='<page><title>Html:ChunkbaseNH</title><ns>274</ns><revision><timestamp>'+new Date().toISOString().replace(/\.\d+Z$/,'Z')+'</timestamp><contributor><username>Youkoaona</username></contributor><comment>ChunkbaseNH：'+(preflight?'性能检查修复，释放离屏缓存并取消过期请求':'解除访客启动对 ResourceLoader 和 jQuery 的依赖')+'</comment><model>HtmlMustache</model><format>text/plain</format><text xml:space="preserve">'+escape(html)+'</text></revision></page>\n';
+result+='</mediawiki>';
+await writeFile(new URL(preflight?'preflight-fix.xml':textures?'texture-fix.xml':'guest-fix.xml',dir),result);
+console.log({changed:changed.map(p=>p.title),html:!textures,bytes:Buffer.byteLength(result)});

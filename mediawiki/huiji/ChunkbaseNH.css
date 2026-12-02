@@ -1,0 +1,105 @@
+/* Layout and project icons only. OreUI/OreUITheme are provided by the Wiki. */
+.chunkbasenh-huiji.calc-card {
+  --ore-frame-unit:2px;
+  --ore-frame-background:var(--well, var(--ore-color-gray-20));
+  --ore-frame-highlight:color-mix(in srgb, var(--ore-frame-background), white 20%);
+  --ore-frame-shadow:color-mix(in srgb, var(--ore-frame-background), black 25%);
+  --ore-frame-foreground:var(--ui-text, #242425);
+  --ore-font-body:"Segoe UI Variable Text","Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  --ore-font-display:var(--ore-font-body);
+  container-type:inline-size; width:100%; max-width:100%; margin:1em 0; clear:both;
+  padding:4px 4px 8px; border:0; border-radius:0; box-shadow:none; overflow:visible;
+  color:var(--ui-text, #242425); font:14px/1.5 var(--ore-font-body);
+}
+.chunkbasenh-huiji:not(.ore-frame) { background:var(--well, #e6e8eb); border:1px solid var(--ui-line-strong, #58585a); }
+.chunkbasenh-huiji * { box-sizing:border-box; }
+.chunkbasenh-huiji .chunkbasenh-heading { display:flex; align-items:center; justify-content:space-between; gap:16px; min-height:84px; padding:14px 16px; border-bottom:1px solid var(--ui-line-strong,#8c8d90); }
+.chunkbasenh-huiji .chunkbasenh-brand { display:flex; flex-direction:column; flex:none; border-left:4px solid var(--brand-primary,#4a72a4); padding-left:12px; line-height:1.2; }
+.chunkbasenh-huiji .chunkbasenh-title { font-size:28px; font-weight:700; letter-spacing:-.7px; }
+.chunkbasenh-huiji .chunkbasenh-subtitle { margin-top:5px; font-size:13px; letter-spacing:2px; color:var(--ui-text-muted,#58585a); }
+.chunkbasenh-huiji .chunkbasenh-heading-tools { display:flex; flex-direction:column; align-items:flex-end; gap:8px; min-width:0; }
+.chunkbasenh-huiji .chunkbasenh-context { display:grid; grid-template-columns:auto 22px minmax(0,auto); align-items:center; gap:6px 9px; font-size:14px; }
+.chunkbasenh-huiji .chunkbasenh-context-row { display:contents; }
+.chunkbasenh-huiji .chunkbasenh-context-label { color:var(--ui-text-muted,#58585a); }
+.chunkbasenh-huiji .chunkbasenh-context-name { overflow-wrap:anywhere; }
+.chunkbasenh-huiji .chunkbasenh-context-icon { width:22px; height:22px; object-fit:contain; image-rendering:pixelated; }
+.chunkbasenh-huiji .chunkbasenh-context-layer { background:currentColor; mask:var(--cb-icon) center/contain no-repeat; }
+.chunkbasenh-huiji .chunkbasenh-layer-structure { --cb-icon:url('__CHUNKBASENH_MAP_PIN__'); }
+.chunkbasenh-huiji .chunkbasenh-layer-ore { --cb-icon:url('__CHUNKBASENH_BOX__'); }
+.chunkbasenh-huiji .chunkbasenh-layer-fluid { --cb-icon:url('__CHUNKBASENH_DROPLET__'); }
+.chunkbasenh-huiji .chunkbasenh-layer-biome { --cb-icon:url('__CHUNKBASENH_BIOME__'); }
+.chunkbasenh-huiji .ore-control-compact { --ore-control-height:40px; --ore-control-width:100%; }
+.chunkbasenh-huiji .chunkbasenh-toolbar,
+.chunkbasenh-huiji .chunkbasenh-footer { display:flex; align-items:center; gap:12px; min-height:64px; padding:14px 16px; color:inherit; }
+.chunkbasenh-huiji .chunkbasenh-toolbar { flex-wrap:wrap; gap:10px; }
+.chunkbasenh-huiji [hidden] { display:none!important; }
+.chunkbasenh-huiji .chunkbasenh-field { display:flex; align-items:center; gap:8px; margin:0; min-width:0; }
+.chunkbasenh-huiji .calc-field-label { flex:none; margin:0; color:inherit; font-size:14px; font-weight:500; line-height:1.45; }
+.chunkbasenh-huiji .chunkbasenh-seed-group { display:flex; align-items:center; gap:8px; flex:1 1 235px; max-width:280px; min-width:0; }
+.chunkbasenh-huiji .chunkbasenh-seed-field { flex:1; }
+.chunkbasenh-huiji .chunkbasenh-seed-field .calc-field-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+.chunkbasenh-huiji .chunkbasenh-poi-field { flex:0 1 174px; }
+.chunkbasenh-huiji .chunkbasenh-poi-field .ore-dropdown-menu { min-width:min(260px,calc(100vw - 24px)); }
+.chunkbasenh-huiji .chunkbasenh-dim-field { flex:0 1 160px; }
+.chunkbasenh-huiji .chunkbasenh-layer-field { flex:0 1 134px; }
+.chunkbasenh-huiji .chunkbasenh-biome-query-field { flex:1 1 330px; }
+.chunkbasenh-huiji .chunkbasenh-biome-query-field > button { flex:none; width:auto; --ore-control-width:auto; }
+.chunkbasenh-huiji .chunkbasenh-field > :is(.ore-textfield, .ore-dropdown) { flex:1; min-width:0; font-size:14px; }
+.chunkbasenh-huiji .ore-control-sizer { min-width:0; overflow:hidden; }
+.chunkbasenh-huiji .chunkbasenh-input { min-width:0; font-variant-numeric:tabular-nums; }
+.chunkbasenh-huiji .chunkbasenh-input:not([data-ore-generated]) { flex:1; width:100%; height:40px; padding:0 10px; font:inherit; color:inherit; background:var(--ui-surface-alt, #fff); border:1px solid var(--ui-line-strong, #58585a); }
+.chunkbasenh-huiji .ore-textfield-input { font-size:15px; }
+.chunkbasenh-huiji .chunkbasenh-icon-button { display:inline-flex; align-items:center; justify-content:center; flex:none; width:40px; min-width:40px; margin:0; padding-inline:8px; }
+.chunkbasenh-huiji .chunkbasenh-text-button { width:auto; min-width:84px; gap:8px; padding-inline:12px; --ore-button-font-size:14px; white-space:nowrap; }
+.chunkbasenh-huiji .chunkbasenh-grid[aria-pressed="true"] { --ore-button-background:var(--brand-primary, #47762c); --ore-button-foreground:#fff; }
+.chunkbasenh-huiji .chunkbasenh-button-icon { display:block; flex:none; width:22px; height:22px; background:currentColor; -webkit-mask:var(--cb-icon) center/contain no-repeat; mask:var(--cb-icon) center/contain no-repeat; }
+.chunkbasenh-huiji .chunkbasenh-dice { --cb-icon:url('__CHUNKBASENH_DICE__'); }
+.chunkbasenh-huiji .chunkbasenh-copy { --cb-icon:url('__CHUNKBASENH_COPY__'); }
+.chunkbasenh-huiji .chunkbasenh-refresh { --cb-icon:url('__CHUNKBASENH_REFRESH__'); }
+.chunkbasenh-huiji .chunkbasenh-grid { --cb-icon:url('__CHUNKBASENH_GRID__'); }
+.chunkbasenh-huiji .chunkbasenh-map { position:relative; width:100%; height:clamp(440px,68cqw,760px); background:var(--ore-color-gray-90, #181a1d); }
+.chunkbasenh-huiji .chunkbasenh-map iframe { display:block; width:100%; height:100%; border:0; }
+.chunkbasenh-huiji .chunkbasenh-footer { flex-wrap:wrap; gap:8px; }
+.chunkbasenh-huiji .chunkbasenh-coordinates { display:flex; align-items:center; gap:8px; flex:1 1 340px; min-width:0; }
+.chunkbasenh-huiji .chunkbasenh-coordinate-label { flex:none; font-size:14px; }
+.chunkbasenh-huiji .chunkbasenh-actions { display:flex; align-items:center; gap:8px; margin-left:auto; }
+.chunkbasenh-huiji .chunkbasenh-footer .chunkbasenh-field { flex:0 1 140px; }
+.chunkbasenh-huiji .chunkbasenh-footer .calc-field-label { font-size:14px; }
+.chunkbasenh-huiji .chunkbasenh-secondary { display:flex; align-items:center; justify-content:space-between; gap:14px; width:100%; min-width:0; padding-top:4px; }
+.chunkbasenh-huiji :is(.chunkbasenh-toolbar, .chunkbasenh-secondary) .chunkbasenh-generator-field { flex:0 1 auto; max-width:100%; }
+.chunkbasenh-huiji .chunkbasenh-generator-field > :is(.chunkbasenh-input, .ore-dropdown) { flex:0 1 auto; width:max-content; max-width:100%; --ore-control-width:auto; }
+.chunkbasenh-huiji .chunkbasenh-full-map { flex:0 0 100%; padding-top:4px; color:var(--ui-text-muted,#58585a); font-size:12px; line-height:1.7; }
+.chunkbasenh-huiji .chunkbasenh-full-map a { color:var(--brand-primary,#4a72a4); text-decoration:underline; text-underline-offset:2px; }
+.chunkbasenh-huiji .chunkbasenh-caption { position:relative; padding:0; height:0; border:0; background:transparent; }
+.chunkbasenh-huiji .chunkbasenh-status { position:absolute; z-index:2; bottom:124px; left:12px; right:76px; padding:6px 10px; background:var(--ui-surface-alt, #e6e8eb); color:var(--ui-text, #242425); border:1px solid var(--ore-color-destructive-background, #ca3636); font-size:13px; overflow-wrap:anywhere; }
+@container(max-width:540px) {
+  .chunkbasenh-huiji .chunkbasenh-heading { flex-wrap:wrap; gap:12px; padding:14px 12px; }
+  .chunkbasenh-huiji .chunkbasenh-title { font-size:25px; }
+  .chunkbasenh-huiji .chunkbasenh-heading-tools { width:100%; align-items:flex-start; }
+  .chunkbasenh-huiji .chunkbasenh-heading-tools:has(.chunkbasenh-context[hidden]) { display:none; }
+  .chunkbasenh-huiji .chunkbasenh-context { text-align:left; }
+  .chunkbasenh-huiji .chunkbasenh-toolbar { display:grid; grid-template-columns:repeat(12,minmax(0,1fr)); gap:8px; }
+  .chunkbasenh-huiji .chunkbasenh-seed-group { grid-column:1/-1; max-width:none; width:100%; }
+  .chunkbasenh-huiji .chunkbasenh-poi-field { grid-column:span 5; max-width:none; }
+  .chunkbasenh-huiji .chunkbasenh-dim-field { grid-column:span 4; max-width:none; }
+  .chunkbasenh-huiji .chunkbasenh-layer-field { grid-column:span 3; }
+  .chunkbasenh-huiji .chunkbasenh-toolbar[data-select-count="1"] > .chunkbasenh-field { grid-column:1/-1; }
+  .chunkbasenh-huiji .chunkbasenh-toolbar[data-select-count="2"] > .chunkbasenh-field { grid-column:span 6; }
+  .chunkbasenh-huiji .chunkbasenh-toolbar[data-select-count] > .chunkbasenh-biome-query-field { grid-column:1/-1; }
+  .chunkbasenh-huiji .chunkbasenh-toolbar > .chunkbasenh-generator-field { grid-column:1/-1; }
+  .chunkbasenh-huiji .chunkbasenh-toolbar .calc-field-label { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .chunkbasenh-huiji .chunkbasenh-footer { gap:8px; padding:12px 8px; }
+  .chunkbasenh-huiji .chunkbasenh-coordinates { flex-basis:100%; gap:6px; }
+  .chunkbasenh-huiji .chunkbasenh-actions { width:100%; gap:6px; }
+  .chunkbasenh-huiji .chunkbasenh-text-button { flex:1; min-width:0; padding-inline:6px; gap:4px; --ore-button-font-size:12px; }
+  .chunkbasenh-huiji .chunkbasenh-text-button .chunkbasenh-button-icon { width:18px; height:18px; }
+  .chunkbasenh-huiji .chunkbasenh-footer .chunkbasenh-field { flex:1 1 0; gap:4px; }
+  .chunkbasenh-huiji .chunkbasenh-footer .calc-field-label { font-size:14px; }
+  .chunkbasenh-huiji .chunkbasenh-footer .ore-textfield-input { padding-inline:4px; }
+  .chunkbasenh-huiji .chunkbasenh-map { height:340px; }
+  .chunkbasenh-huiji .chunkbasenh-secondary { flex-wrap:wrap; gap:4px; }
+  .chunkbasenh-huiji .chunkbasenh-secondary .chunkbasenh-generator-field { flex:0 1 auto; }
+}
+@container(max-width:380px) {
+  .chunkbasenh-huiji .chunkbasenh-secondary .chunkbasenh-generator-field { flex-direction:column; align-items:flex-start; }
+}

@@ -1,0 +1,5 @@
+{
+  "name": "ChunkbaseNH 种子地图",
+  "module": "ext.gadget.ChunkbaseNH",
+  "selectors": [".chunkbasenh-huiji"]
+}

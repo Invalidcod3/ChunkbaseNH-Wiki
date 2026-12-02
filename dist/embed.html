@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ChunkbaseNH 嵌入地图</title><link rel="stylesheet" href="./embed.css"><link rel="stylesheet" href="./map-tools.css"></head>
+<body>
+<main aria-label="GTNH 种子地图">
+  <canvas id="map-canvas" tabindex="0" aria-haspopup="menu" aria-controls="map-context-menu" aria-label="地图：方向键移动，加减键缩放，Esc 返回文章"></canvas>
+  <div id="scale"><span id="scale-label"></span></div>
+  <output id="coordinates"></output>
+  <output id="biome-name">生物群系：加载中…</output>
+  <details id="map-info">
+    <summary>图例</summary>
+    <div class="map-info-content"><ul class="map-legend" aria-label="当前图层图例"></ul></div>
+  </details>
+  <div id="detail" role="status" hidden><img id="detail-icon" alt="" width="24" height="24"><span id="detail-text"></span><button id="detail-menu" class="ore-button ore-control-compact" aria-label="点位操作" aria-haspopup="menu" title="点位操作">⋯</button><button id="detail-copy" title="复制点位坐标" aria-label="复制点位坐标"></button><button id="detail-close" title="关闭详情" aria-label="关闭详情">×</button></div>
+  <nav id="zoom-controls" aria-label="地图视野"><button id="zoom-in" title="放大" aria-label="放大">+</button><button id="zoom-out" title="缩小" aria-label="缩小">−</button><button id="home" title="回到原点" aria-label="回到原点">O</button></nav>
+  <p id="notice" role="status">正在连接 Wiki…</p>
+</main>
+<script type="module" src="./embed.js"></script>
+</body></html>

@@ -1,0 +1,5 @@
+本页仅调用 <code><nowiki>{{ChunkbaseNH}}</nowiki></code>，没有固定参数，因此可以自由选择种子、维度、图层与兴趣点。放大倍数输入框始终隐藏。
+
+{{ChunkbaseNH}}
+
+[[Main Page|返回演示首页]]
